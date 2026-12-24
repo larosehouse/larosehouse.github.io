@@ -1,0 +1,47 @@
+/* CARDS-UNIFORM — حافظات وأروال زي باقي الأقسام بالظبط: نفس شبكة الكروت،
+   نفس مقاس الكارت، نفس المسافات. الكروت دي كانت واخدة صفوف كاملة بعرض الصفحة،
+   وبعدين صف أفقي بيتسحب بكروت 320px.
+   بنستخدم كلاس .plist--gal (بيتضاف وقت البناء) بدل :has() عشان يشتغل
+   على كل المتصفحات — المتصفحات القديمة كانت بتتجاهل :has وتفضل الكروت كبيرة. */
+.plist.plist--gal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: clamp(10px, 1.8vw, 20px);
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+}
+@media (min-width: 560px) {
+    .plist.plist--gal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 980px) {
+    .plist.plist--gal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.plist.plist--gal > article.pcard {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    scroll-snap-align: none;
+    grid-column: auto;
+}
+
+/* القطع الفردية في أواني الطهي كانت 5 في الصف على اللابتوب (كروت أصغر من الباقي).
+   بنساويها بباقي الأقسام: 4 في الصف بنفس المقاس. */
+@media (min-width: 1200px) {
+    .plist.plist--cook-ind { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* الكارت بالماوس: مؤشر إيد + حالة hover واضحة إنه بيتفتح */
+.pcard.is-tappable { cursor: pointer; }
+.pcard.is-tappable:focus-visible { outline: 2px solid var(--gold, #c3a163); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+    .pcard.is-tappable { transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease; }
+    .pcard.is-tappable:hover {
+        border-color: rgba(195, 161, 99, 0.75);
+        box-shadow: 0 12px 28px rgba(90, 70, 40, 0.16);
+        transform: translateY(-2px);
+    }
+}

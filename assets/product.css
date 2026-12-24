@@ -1,0 +1,162 @@
+/* PDP-CSS — صفحة المنتج: صورة كبيرة، الاسم واللون والمقاسات والسعر
+   وزرار «أضف إلى السلة» تحت بعض. نفس كارت المنتجات بالظبط، بس أعرض. */
+
+.pdp-wrap { max-width: 1000px; margin: 0 auto; padding: 10px 14px 46px; }
+
+.pdp-crumbs {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    font-size: 12.5px; color: #8a7c66; margin: 6px 0 12px;
+}
+.pdp-crumbs a { color: #8a7c66; text-decoration: none; border-bottom: 1px solid rgba(195, 161, 99, .35); }
+.pdp-crumbs a:hover { color: #6b5f4d; }
+
+.pdp {
+    background: #fffdf9;
+    border: 1px solid rgba(195, 161, 99, .22);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 10px 30px rgba(42, 35, 28, .05);
+}
+
+.pdp .pcard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+    width: 100%; max-width: none;
+}
+@media (min-width: 760px) {
+    .pdp .pcard { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 26px; align-items: start; }
+}
+
+.pdp .pgal-wrap { position: relative; min-width: 0; overflow: hidden; }
+.pdp .pcard-body { min-width: 0; }
+.pdp .pgal { width: 100%; }
+.pdp .pgal-track { width: 100%; }
+.pdp .pgal { border-radius: 14px; }
+.pdp .pgal-slide img {
+    width: 100%; height: auto; max-height: 70vh;
+    aspect-ratio: auto;   /* الصورة تاخد نسبتها الطبيعية، مش مقصوصة */
+    object-fit: contain; background: #f6f3ee; border-radius: 14px;
+}
+.pdp .pgal-count { margin-top: 8px; }
+
+.pdp .pcard-body {
+    padding: 2px 2px 4px;
+    gap: 10px;
+    text-align: right;
+    align-items: stretch;
+}
+.pdp .pcard-body h3 { font-size: clamp(19px, 2.4vw, 24px); }
+.pdp .pcard-pick { font-size: 14px; }
+.pdp .pcard-body .specs { justify-content: flex-start; gap: 6px; }
+.pdp .pcard-body .specs li { font-size: 12.5px; padding: 3px 9px; }
+.pdp .pcard-body .price { margin: 6px 0 0; font-size: clamp(22px, 3vw, 28px); }
+.pdp .btn--add { width: 100%; min-height: 46px; font-size: 15px; }
+.pdp .qstep { width: 100%; }
+
+.pdp-back { margin: 18px 0 0; text-align: center; }
+.pdp-backlink {
+    display: inline-block; padding: 10px 16px;
+    border: 1px solid rgba(195, 161, 99, .4); border-radius: 999px;
+    color: #6b5f4d; text-decoration: none; font-size: 13.5px; background: #fffdf9;
+}
+
+/* كروت صفحة المنتجات بقت بتفتح صفحة المنتج */
+.pcard.is-tappable { cursor: pointer; }
+.pcard.is-tappable:focus-visible { outline: 2px solid var(--gold, #c3a163); outline-offset: 3px; }
+
+/* أسهم التنقل على صورة المنتج: في العربي الشمال = التالي، واليمين = السابق.
+   كبيرة كفاية للدوس بالإيد على الموبايل. */
+.pdp .pgal-nav {
+    display: flex;
+    width: 42px; height: 42px;
+    background: rgba(42, 35, 28, .62);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .38), 0 3px 12px rgba(42, 35, 28, .26);
+}
+.pdp .pgal-nav--next { left: 10px; right: auto; }
+.pdp .pgal-nav--prev { right: 10px; left: auto; }
+
+/* نص مخفي للقارئ الصوتي (نفس قاعدة صفحة المنتجات) */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* تصميمات كتير: النقط بتبقى صف طويل، فبنعتمد على العدّاد والسحب */
+.pdp .pgal-dots:has(> .pgal-dot:nth-child(13)) { display: none; }
+
+/* ── قسم «التفاصيل» في صفحة المنتج ─────────────────────────────────── */
+.pdp-details { margin: 16px 4px 2px; padding-top: 14px; border-top: 1px solid rgba(195, 161, 99, .22); }
+.pdp-h2 { font-family: var(--font-display, inherit); font-size: 17px; margin: 0 0 8px; color: #2a231c; }
+.pdp-lead { margin: 0 0 10px; font-size: 14px; line-height: 1.9; color: #4a4034; }
+.pdp-specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.pdp-specs li { font-size: 12.5px; padding: 4px 10px; border: 1px solid rgba(195, 161, 99, .35); border-radius: 999px; background: #fffdf9; color: #4a4034; }
+.pdp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 4px; }
+.pdp-table caption { text-align: right; font-weight: 700; font-size: 13px; color: #6b5f4d; padding-bottom: 6px; }
+.pdp-table td { padding: 9px 10px; border-bottom: 1px solid rgba(195, 161, 99, .18); }
+.pdp-table td:last-child { text-align: left; font-weight: 700; color: #8a6d2f; }
+.pdp-line { font-size: 13.5px; color: #4a4034; margin: 0; }
+
+/* الصف اللي تحت الصورة: الصور الصغيرة في سطر لوحدها، والعنوان تحتها بمسافة */
+.pdp .pcard-body { padding-top: 14px; height: auto; }
+.pdp .pcard { height: auto; }
+.pdp .specs { margin-bottom: 4px; }
+
+/* ── ترتيب صفحة المنتج: «التفاصيل» فوق، والسعر والزرار في الآخر ──────
+   على الموبايل عمود واحد بنفس الترتيب، وعلى اللابتوب عمودين:
+   الصورة على اليمين لوحدها، وكل الكلام على الشمال جنبها. */
+.pdp {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.pdp .pcard { display: contents; }
+.pdp .pcard-body { display: contents; }
+.pdp .pcard-body > * { order: 5; }        /* أي عنصر جديد (المقاسات مثلًا) يقع بعد الشرائح */
+.pdp .pgal-wrap { order: 1; }
+.pdp .pcard-body h3 { order: 2; }
+.pdp .pcard-pick { order: 3; }
+.pdp .pcard-body .specs { order: 4; display: none; }  /* المقاسات مكانها جوه «التفاصيل» بس */
+.pdp .pdp-details { order: 6; margin-top: 4px; }
+.pdp .pdp-love { order: 7; }
+.pdp .pcard-body .price { order: 8; }
+.pdp .btn--add, .pdp .qstep { order: 9; }
+
+@media (min-width: 1000px) {
+    .pdp {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        column-gap: clamp(22px, 2.6vw, 40px);
+        row-gap: 7px;
+        align-items: start;
+    }
+    .pdp .pgal-wrap { grid-column: 1; grid-row: 1 / span 10; }
+    .pdp .pdp-opts-row { grid-column: 2; grid-row: 1; }
+    .pdp .pcard-body h3 { grid-column: 2; grid-row: 2; }
+    .pdp .pcard-pick { grid-column: 2; grid-row: 3; }
+    .pdp .pcard-body .specs { grid-column: 2; grid-row: 4; }
+    .pdp .hsz { grid-column: 2; grid-row: 5; }
+    .pdp .hnote { grid-column: 2; grid-row: 6; }
+    .pdp .pdp-details { grid-column: 2; grid-row: 7; margin: 2px 0 0; }
+    .pdp .pdp-love { grid-column: 2; grid-row: 8; max-width: none; margin: 2px 0 0; }
+    .pdp .pcard-body .price { grid-column: 2; grid-row: 9; }
+    .pdp .btn--add, .pdp .qstep { grid-column: 2; grid-row: 10; }
+
+    /* تصغير المسافات والخطوط عشان العمود كله يبان في الشاشة */
+    .pdp .pcard-body h3 { font-size: 21px; }
+    .pdp .pcard-pick { font-size: 13px; margin: 0; }
+    .pdp .pcard-body .specs { gap: 5px; margin: 0; }
+    .pdp .pcard-body .specs li { font-size: 11.5px; padding: 2px 8px; }
+    .pdp .pdp-details { padding-top: 10px; }
+    .pdp-details .pdp-h2, .pdp-love .pdp-h2 { font-size: 15px; margin: 0 0 6px; }
+    .pdp-lead { font-size: 12.5px; line-height: 1.6; margin: 0 0 6px; }
+    .pdp-specs { gap: 5px; margin: 0 0 8px; }
+    .pdp-specs li { font-size: 11.5px; padding: 2px 8px; }
+    .pdp-table td { padding: 4px 6px; font-size: 12.5px; }
+    .pdp .pdp-love { padding: 12px 14px 10px; }
+    .pdp-love-list { gap: 5px; }
+    .pdp-love-list li { font-size: 13px; line-height: 1.55; padding-inline-start: 15px; }
+    .pdp-love-list li::before { top: 9px; width: 6px; height: 6px; }
+    .pdp-uses { margin-top: 8px; gap: 6px; }
+    .pdp-tag { font-size: 11.5px; padding: 4px 10px; }
+    .pdp .pcard-body .price { margin: 2px 0 0; font-size: 22px; }
+    .pdp .btn--add { min-height: 42px; font-size: 14.5px; }
+}

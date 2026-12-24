@@ -1,0 +1,2021 @@
+/* ── Larose — مفروشات وسجاد ────────────────────────────────────────────
+   الهوية من لوجو عبدالله: دهبي على كريمي (#faf5ef = خلفية اللوجو بالظبط)،
+   فالصفحة كلها بنفس درجة الكريمي عشان اللوجو يدوب فيها من غير أي إطار.
+   صور السجاد بتتحط زي ما هي بالحرف: ممنوع قص، فلتر، أو إعادة ترميز.
+   ───────────────────────────────────────────────────────────────────── */
+
+@font-face { font-family: "Messiri"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/messiri-600-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Messiri"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/messiri-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/tajawal-400-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/tajawal-700-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/tajawal-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/tajawal-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+    margin: 0;
+    --cream: #faf5ef;      /* خلفية اللوجو بالظبط */
+    --cream-2: #f3e9da;
+    --cream-3: #ece0cd;
+    --ink: #2a231c;
+    --muted: #7d6c59;
+    --line: rgba(42, 35, 28, 0.13);
+    --gold: #c3a163;       /* دهبي اللوجو */
+    --gold-d: #8a6f2f;     /* نفس الدهبي أغمق شوية للنصوص الصغيرة */
+    --dark: #241d17;
+    --pad: clamp(18px, 5vw, 56px);
+    --wrap: 1180px;
+    --font-text: "Tajawal", "Segoe UI", Tahoma, system-ui, sans-serif;
+    --font-display: "Messiri", Georgia, "Times New Roman", serif;
+
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+
+img { max-width: 100%; }
+a { color: inherit; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+
+/* ── الهيدر ──────────────────────────────────────────────────────────── */
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+}
+.top-in {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 3vw, 30px);
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: 8px var(--pad);
+}
+.brand { display: inline-flex; flex: 0 0 auto; line-height: 0; text-decoration: none; }
+.brand img { display: block; height: 84px; width: auto; }
+
+.nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 26px); margin-inline: auto; }
+.nav a { font-size: 14.5px; text-decoration: none; color: var(--muted); white-space: nowrap; }
+.nav a:hover { color: var(--ink); }
+.top-act { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.lang {
+    font-family: var(--font-text);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 10px;
+    line-height: 1.2;
+}
+.lang:hover { color: var(--ink); border-color: rgba(42, 35, 28, 0.3); }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #221b12;
+    font-family: var(--font-text);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background 0.18s ease;
+}
+.btn:hover { background: #b5924f; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: rgba(42, 35, 28, 0.28); }
+.btn.ghost:hover { background: rgba(42, 35, 28, 0.05); }
+.btn.sm { min-height: 40px; padding: 9px 16px; font-size: 14px; }
+
+/* على الموبايل النافبار بينزل سطر تحت اللوجو بدل ما يختفي،
+   عشان «منتجات» تبقى ظاهرة من غير ما تحتاج تدوير */
+@media (max-width: 900px) {
+    .top-in { flex-wrap: wrap; padding-block: 4px 0; justify-content: space-between; }
+    .nav {
+        order: 3;
+        flex: 1 0 100%;
+        margin: 5px 0 0;
+        justify-content: center;
+        gap: 0;
+        padding-block: 3px 2px;
+        border-top: 1px solid var(--line);
+    }
+    .nav a { padding: 4px 20px; }
+    html { scroll-padding-top: 148px; }
+}
+@media (max-width: 560px) {
+    html { scroll-padding-top: 130px; }
+    .brand img { height: 54px; }
+    .top-in { padding: 6px var(--pad) 0; }
+    .btn.sm { min-height: 34px; padding: 7px 12px; font-size: 12.5px; }
+}
+
+/* ── الهيرو ──────────────────────────────────────────────────────────── */
+.hero { display: grid; grid-template-columns: 1fr; align-items: stretch; }
+.hero-txt {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: clamp(34px, 7vw, 76px) var(--pad);
+    max-width: 720px;
+}
+@media (min-width: 980px) {
+    .hero { grid-template-columns: 1fr 1.02fr; }
+    .hero-txt { padding-inline: max(var(--pad), calc((100vw - var(--wrap)) / 2)); padding-inline-end: clamp(28px, 4vw, 64px); }
+}
+.eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.16em; color: var(--gold-d); font-weight: 700; }
+h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(34px, 6.2vw, 62px);
+    line-height: 1.18;
+    letter-spacing: -0.005em;
+}
+.lede { margin: 0; font-size: clamp(15.5px, 1.6vw, 18px); color: var(--muted); max-width: 34ch; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.hero-media { margin: 0; line-height: 0; }
+.hero-media img { display: block; width: 100%; height: auto; }
+
+/* ── الألوان ─────────────────────────────────────────────────────────── */
+.sec { padding-block: clamp(46px, 8vw, 96px); }
+.sec-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: clamp(22px, 3.4vw, 40px); }
+h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(26px, 3.6vw, 40px);
+    line-height: 1.25;
+}
+.sec-sub { margin: 0; color: var(--muted); font-size: 15px; max-width: 54ch; }
+.cf-name { display: flex; flex-direction: column; line-height: 1.2; }
+.cf-group { font-size: 11.5px; letter-spacing: 0.04em; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.2vw, 26px); }
+@media (min-width: 800px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.card { display: flex; flex-direction: column; gap: 12px; }
+.card-media { display: block; line-height: 0; overflow: hidden; }
+.card-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 1px 0 0 var(--line);
+    transition: transform 0.4s ease;
+}
+.card-media:hover img { transform: scale(1.012); }
+.card-foot { display: flex; flex-direction: column; gap: 10px; }
+.cf-top { display: flex; align-items: flex-end; gap: 9px; flex-wrap: wrap; }
+.cf-top .dot { margin-bottom: 6px; }
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--c, var(--ink));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    flex: 0 0 auto;
+}
+.card-foot h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(17px, 2vw, 21px); line-height: 1.3; }
+.card-link {
+    margin-inline-start: auto;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold-d);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(138, 111, 47, 0.4);
+    line-height: 1.4;
+}
+.card-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.specs-sm { gap: 6px; }
+.specs-sm li { font-size: 12.5px; padding: 2px 10px; }
+.price-sm { margin: 0; font-size: clamp(19px, 2vw, 23px); }
+
+/* ── المفروشات ───────────────────────────────────────────────────────── */
+.furn {
+    background: var(--cream-2);
+    border-block: 1px solid var(--line);
+    padding-block: clamp(46px, 7vw, 88px);
+}
+.prod {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(18px, 2.6vw, 36px);
+    align-items: center;
+}
+@media (min-width: 760px) {
+    .prod { grid-template-columns: 300px minmax(0, 460px); justify-content: center; }
+    .prod-media { aspect-ratio: 1 / 1; }
+}
+
+.prod-media {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    background: var(--cream);
+    border: 1px solid rgba(195, 161, 99, 0.45);
+    text-align: center;
+}
+.prod-media .rule { width: 44px; height: 1px; background: var(--gold); }
+.prod-media span { font-size: 13px; letter-spacing: 0.04em; color: var(--muted); }
+
+.prod-body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.prod-body h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(21px, 2.6vw, 28px);
+    line-height: 1.35;
+}
+.specs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.specs li {
+    font-size: 13.5px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 12px;
+    line-height: 1.6;
+}
+.price {
+    margin: 4px 0 2px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(26px, 3.2vw, 34px);
+    line-height: 1.2;
+}
+.price small {
+    font-family: var(--font-text);
+    font-weight: 400;
+    font-size: 0.48em;
+    color: var(--muted);
+}
+.soon-note { margin: 26px 0 0; font-size: 13.5px; color: var(--muted); }
+
+.num { unicode-bidi: isolate; direction: ltr; }
+
+/* ── الفوتر ──────────────────────────────────────────────────────────── */
+.foot { background: var(--cream); border-top: 1px solid var(--line); padding-block: clamp(30px, 5vw, 52px); }
+.foot-in { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.foot .brand img { height: 120px; }
+.fine {
+    margin: 6px 0 0;
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 14px;
+    border-top: 1px solid rgba(42, 35, 28, 0.1);
+}
+@media (max-width: 560px) {
+    .foot .brand img { height: 100px; }
+}
+
+/* ── كروت المنتجات: جريد صور صغيرة زي المتاجر ──────────────────────────
+   الصورة هي أكبر جزء في الكارت، والاسم والسعر والزرار تحتها.
+   السواتش بتفضل تحت الصورة جوه نفس الكارت وبتشتغل بنفس الـCSS.
+   ───────────────────────────────────────────────────────────────────── */
+.plist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;          /* كل الكروت بنفس الطول في كل الصفوف */
+    gap: clamp(10px, 1.8vw, 20px);
+}
+@media (min-width: 560px) { .plist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .plist { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* بنود جوه القسم: عنوان بند + جريد كروت تحته. عشان أي نوع جديد يتزاد
+   كبند لوحده بنفس الشكل: .pgroup جديد + .pgroup-title + .plist جواه. */
+.pgroup + .pgroup { margin-top: clamp(24px, 3.4vw, 38px); }
+.pgroup-title {
+    margin: 0 0 clamp(10px, 1.6vw, 16px);
+    padding-inline-start: 12px;
+    border-inline-start: 3px solid var(--gold);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.pcard {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fffdf9;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.colour-input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; pointer-events: none; }
+.dome-media, .pcard-media { display: block; line-height: 0; }
+.shot-pair { display: block; line-height: 0; }
+.shot-pair .shot { display: none; margin: 0; }
+.shot-pair .shot--1 { display: block; }
+/* CI-SHOTS-START — مولّد بـ genci.py، متعدّلش بإيدك. */
+.ci-1:checked ~ .dome-media .shot-pair .shot,
+.ci-2:checked ~ .dome-media .shot-pair .shot,
+.ci-3:checked ~ .dome-media .shot-pair .shot,
+.ci-4:checked ~ .dome-media .shot-pair .shot,
+.ci-5:checked ~ .dome-media .shot-pair .shot,
+.ci-6:checked ~ .dome-media .shot-pair .shot,
+.ci-7:checked ~ .dome-media .shot-pair .shot,
+.ci-8:checked ~ .dome-media .shot-pair .shot,
+.ci-9:checked ~ .dome-media .shot-pair .shot,
+.ci-10:checked ~ .dome-media .shot-pair .shot,
+.ci-11:checked ~ .dome-media .shot-pair .shot,
+.ci-12:checked ~ .dome-media .shot-pair .shot,
+.ci-13:checked ~ .dome-media .shot-pair .shot,
+.ci-14:checked ~ .dome-media .shot-pair .shot,
+.ci-15:checked ~ .dome-media .shot-pair .shot,
+.ci-16:checked ~ .dome-media .shot-pair .shot,
+.ci-17:checked ~ .dome-media .shot-pair .shot,
+.ci-18:checked ~ .dome-media .shot-pair .shot,
+.ci-19:checked ~ .dome-media .shot-pair .shot,
+.ci-20:checked ~ .dome-media .shot-pair .shot,
+.ci-21:checked ~ .dome-media .shot-pair .shot,
+.ci-22:checked ~ .dome-media .shot-pair .shot,
+.ci-23:checked ~ .dome-media .shot-pair .shot,
+.ci-24:checked ~ .dome-media .shot-pair .shot,
+.ci-25:checked ~ .dome-media .shot-pair .shot,
+.ci-26:checked ~ .dome-media .shot-pair .shot,
+.ci-27:checked ~ .dome-media .shot-pair .shot,
+.ci-28:checked ~ .dome-media .shot-pair .shot,
+.ci-29:checked ~ .dome-media .shot-pair .shot,
+.ci-30:checked ~ .dome-media .shot-pair .shot,
+.ci-31:checked ~ .dome-media .shot-pair .shot,
+.ci-32:checked ~ .dome-media .shot-pair .shot,
+.ci-33:checked ~ .dome-media .shot-pair .shot,
+.ci-34:checked ~ .dome-media .shot-pair .shot,
+.ci-35:checked ~ .dome-media .shot-pair .shot,
+.ci-36:checked ~ .dome-media .shot-pair .shot,
+.ci-37:checked ~ .dome-media .shot-pair .shot,
+.ci-38:checked ~ .dome-media .shot-pair .shot,
+.ci-39:checked ~ .dome-media .shot-pair .shot,
+.ci-40:checked ~ .dome-media .shot-pair .shot { display: none; }
+.ci-1:checked ~ .dome-media .shot-pair .shot--1,
+.ci-2:checked ~ .dome-media .shot-pair .shot--2,
+.ci-3:checked ~ .dome-media .shot-pair .shot--3,
+.ci-4:checked ~ .dome-media .shot-pair .shot--4,
+.ci-5:checked ~ .dome-media .shot-pair .shot--5,
+.ci-6:checked ~ .dome-media .shot-pair .shot--6,
+.ci-7:checked ~ .dome-media .shot-pair .shot--7,
+.ci-8:checked ~ .dome-media .shot-pair .shot--8,
+.ci-9:checked ~ .dome-media .shot-pair .shot--9,
+.ci-10:checked ~ .dome-media .shot-pair .shot--10,
+.ci-11:checked ~ .dome-media .shot-pair .shot--11,
+.ci-12:checked ~ .dome-media .shot-pair .shot--12,
+.ci-13:checked ~ .dome-media .shot-pair .shot--13,
+.ci-14:checked ~ .dome-media .shot-pair .shot--14,
+.ci-15:checked ~ .dome-media .shot-pair .shot--15,
+.ci-16:checked ~ .dome-media .shot-pair .shot--16,
+.ci-17:checked ~ .dome-media .shot-pair .shot--17,
+.ci-18:checked ~ .dome-media .shot-pair .shot--18,
+.ci-19:checked ~ .dome-media .shot-pair .shot--19,
+.ci-20:checked ~ .dome-media .shot-pair .shot--20,
+.ci-21:checked ~ .dome-media .shot-pair .shot--21,
+.ci-22:checked ~ .dome-media .shot-pair .shot--22,
+.ci-23:checked ~ .dome-media .shot-pair .shot--23,
+.ci-24:checked ~ .dome-media .shot-pair .shot--24,
+.ci-25:checked ~ .dome-media .shot-pair .shot--25,
+.ci-26:checked ~ .dome-media .shot-pair .shot--26,
+.ci-27:checked ~ .dome-media .shot-pair .shot--27,
+.ci-28:checked ~ .dome-media .shot-pair .shot--28,
+.ci-29:checked ~ .dome-media .shot-pair .shot--29,
+.ci-30:checked ~ .dome-media .shot-pair .shot--30,
+.ci-31:checked ~ .dome-media .shot-pair .shot--31,
+.ci-32:checked ~ .dome-media .shot-pair .shot--32,
+.ci-33:checked ~ .dome-media .shot-pair .shot--33,
+.ci-34:checked ~ .dome-media .shot-pair .shot--34,
+.ci-35:checked ~ .dome-media .shot-pair .shot--35,
+.ci-36:checked ~ .dome-media .shot-pair .shot--36,
+.ci-37:checked ~ .dome-media .shot-pair .shot--37,
+.ci-38:checked ~ .dome-media .shot-pair .shot--38,
+.ci-39:checked ~ .dome-media .shot-pair .shot--39,
+.ci-40:checked ~ .dome-media .shot-pair .shot--40 { display: block; }
+/* CI-SHOTS-END */
+.shot img, .pcard-media img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    height: auto;
+    aspect-ratio: auto;           /* الصورة بنسبتها الطبيعية: مفيش صندوق ومفيش قص */
+    object-fit: contain;          /* الصورة كاملة زي ما هي */
+    object-position: center;
+}
+
+.colour-switch {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+    gap: 4px;
+    margin: 7px clamp(7px, 1.1vw, 11px) 0;
+}
+.colour-switch label {
+    padding: 3px 4px;
+    font-size: 11px;
+    line-height: 1.55;
+    text-align: center;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.colour-switch label:hover { color: var(--ink); border-color: rgba(42, 35, 28, 0.3); }
+/* سواتش ٨ ألوان في كارت عادي: «كريمي /» بتتكتب مرة فوق الشريط،
+   وكل زرار بياخد اسم اللون القصير بس. */
+.swatch-prefix {
+    margin: 8px 0 0;
+    padding-inline: clamp(7px, 1.1vw, 11px);
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--muted);
+}
+.swatch-prefix + .colour-switch { margin-top: 4px; }
+.colour-switch--tight { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* كل مربعات السواتش مقاس واحد صغير: نفس العرض ونفس الارتفاع ونفس الخط،
+   والاسم الطويل بيلفّ جوّه نفس المربع من غير ما يكبره. */
+.colour-switch { align-content: start; }
+.colour-switch label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    padding: 0 2px;
+    font-size: 10px;
+    line-height: 1.1;
+}
+.colour-switch--tight label { padding: 0 2px; font-size: 10px; }
+/* لو الكارت لسه بلون واحد بس، السواتش بيتخفي (مش محتاجين شريط للون واحد)
+   وبيظهر لوحده أول ما يبقى فيه لونين أو أكتر. */
+.colour-switch:has(> label:only-child) { display: none; }
+/* CI-SWATCH-START — مولّد بـ genci.py، متعدّلش بإيدك. */
+.ci-1:checked ~ .dome-media .colour-switch label:nth-child(1),
+.ci-2:checked ~ .dome-media .colour-switch label:nth-child(2),
+.ci-3:checked ~ .dome-media .colour-switch label:nth-child(3),
+.ci-4:checked ~ .dome-media .colour-switch label:nth-child(4),
+.ci-5:checked ~ .dome-media .colour-switch label:nth-child(5),
+.ci-6:checked ~ .dome-media .colour-switch label:nth-child(6),
+.ci-7:checked ~ .dome-media .colour-switch label:nth-child(7),
+.ci-8:checked ~ .dome-media .colour-switch label:nth-child(8),
+.ci-9:checked ~ .dome-media .colour-switch label:nth-child(9),
+.ci-10:checked ~ .dome-media .colour-switch label:nth-child(10),
+.ci-11:checked ~ .dome-media .colour-switch label:nth-child(11),
+.ci-12:checked ~ .dome-media .colour-switch label:nth-child(12),
+.ci-13:checked ~ .dome-media .colour-switch label:nth-child(13),
+.ci-14:checked ~ .dome-media .colour-switch label:nth-child(14),
+.ci-15:checked ~ .dome-media .colour-switch label:nth-child(15),
+.ci-16:checked ~ .dome-media .colour-switch label:nth-child(16),
+.ci-17:checked ~ .dome-media .colour-switch label:nth-child(17),
+.ci-18:checked ~ .dome-media .colour-switch label:nth-child(18),
+.ci-19:checked ~ .dome-media .colour-switch label:nth-child(19),
+.ci-20:checked ~ .dome-media .colour-switch label:nth-child(20),
+.ci-21:checked ~ .dome-media .colour-switch label:nth-child(21),
+.ci-22:checked ~ .dome-media .colour-switch label:nth-child(22),
+.ci-23:checked ~ .dome-media .colour-switch label:nth-child(23),
+.ci-24:checked ~ .dome-media .colour-switch label:nth-child(24),
+.ci-25:checked ~ .dome-media .colour-switch label:nth-child(25),
+.ci-26:checked ~ .dome-media .colour-switch label:nth-child(26),
+.ci-27:checked ~ .dome-media .colour-switch label:nth-child(27),
+.ci-28:checked ~ .dome-media .colour-switch label:nth-child(28),
+.ci-29:checked ~ .dome-media .colour-switch label:nth-child(29),
+.ci-30:checked ~ .dome-media .colour-switch label:nth-child(30),
+.ci-31:checked ~ .dome-media .colour-switch label:nth-child(31),
+.ci-32:checked ~ .dome-media .colour-switch label:nth-child(32),
+.ci-33:checked ~ .dome-media .colour-switch label:nth-child(33),
+.ci-34:checked ~ .dome-media .colour-switch label:nth-child(34),
+.ci-35:checked ~ .dome-media .colour-switch label:nth-child(35),
+.ci-36:checked ~ .dome-media .colour-switch label:nth-child(36),
+.ci-37:checked ~ .dome-media .colour-switch label:nth-child(37),
+.ci-38:checked ~ .dome-media .colour-switch label:nth-child(38),
+.ci-39:checked ~ .dome-media .colour-switch label:nth-child(39),
+.ci-40:checked ~ .dome-media .colour-switch label:nth-child(40) {
+    color: #221b12;
+    font-weight: 700;
+    background: linear-gradient(180deg, #e7cb98, #bd9350);
+    border-color: transparent;
+}
+.ci-1:focus-visible ~ .dome-media .colour-switch label:nth-child(1),
+.ci-2:focus-visible ~ .dome-media .colour-switch label:nth-child(2),
+.ci-3:focus-visible ~ .dome-media .colour-switch label:nth-child(3),
+.ci-4:focus-visible ~ .dome-media .colour-switch label:nth-child(4),
+.ci-5:focus-visible ~ .dome-media .colour-switch label:nth-child(5),
+.ci-6:focus-visible ~ .dome-media .colour-switch label:nth-child(6),
+.ci-7:focus-visible ~ .dome-media .colour-switch label:nth-child(7),
+.ci-8:focus-visible ~ .dome-media .colour-switch label:nth-child(8),
+.ci-9:focus-visible ~ .dome-media .colour-switch label:nth-child(9),
+.ci-10:focus-visible ~ .dome-media .colour-switch label:nth-child(10),
+.ci-11:focus-visible ~ .dome-media .colour-switch label:nth-child(11),
+.ci-12:focus-visible ~ .dome-media .colour-switch label:nth-child(12),
+.ci-13:focus-visible ~ .dome-media .colour-switch label:nth-child(13),
+.ci-14:focus-visible ~ .dome-media .colour-switch label:nth-child(14),
+.ci-15:focus-visible ~ .dome-media .colour-switch label:nth-child(15),
+.ci-16:focus-visible ~ .dome-media .colour-switch label:nth-child(16),
+.ci-17:focus-visible ~ .dome-media .colour-switch label:nth-child(17),
+.ci-18:focus-visible ~ .dome-media .colour-switch label:nth-child(18),
+.ci-19:focus-visible ~ .dome-media .colour-switch label:nth-child(19),
+.ci-20:focus-visible ~ .dome-media .colour-switch label:nth-child(20),
+.ci-21:focus-visible ~ .dome-media .colour-switch label:nth-child(21),
+.ci-22:focus-visible ~ .dome-media .colour-switch label:nth-child(22),
+.ci-23:focus-visible ~ .dome-media .colour-switch label:nth-child(23),
+.ci-24:focus-visible ~ .dome-media .colour-switch label:nth-child(24),
+.ci-25:focus-visible ~ .dome-media .colour-switch label:nth-child(25),
+.ci-26:focus-visible ~ .dome-media .colour-switch label:nth-child(26),
+.ci-27:focus-visible ~ .dome-media .colour-switch label:nth-child(27),
+.ci-28:focus-visible ~ .dome-media .colour-switch label:nth-child(28),
+.ci-29:focus-visible ~ .dome-media .colour-switch label:nth-child(29),
+.ci-30:focus-visible ~ .dome-media .colour-switch label:nth-child(30),
+.ci-31:focus-visible ~ .dome-media .colour-switch label:nth-child(31),
+.ci-32:focus-visible ~ .dome-media .colour-switch label:nth-child(32),
+.ci-33:focus-visible ~ .dome-media .colour-switch label:nth-child(33),
+.ci-34:focus-visible ~ .dome-media .colour-switch label:nth-child(34),
+.ci-35:focus-visible ~ .dome-media .colour-switch label:nth-child(35),
+.ci-36:focus-visible ~ .dome-media .colour-switch label:nth-child(36),
+.ci-37:focus-visible ~ .dome-media .colour-switch label:nth-child(37),
+.ci-38:focus-visible ~ .dome-media .colour-switch label:nth-child(38),
+.ci-39:focus-visible ~ .dome-media .colour-switch label:nth-child(39),
+.ci-40:focus-visible ~ .dome-media .colour-switch label:nth-child(40) { outline: 2px solid var(--gold-d); outline-offset: 2px; }
+/* CI-SWATCH-END */
+.ci-9:focus-visible ~ .dome-media .colour-switch label:nth-child(9),
+.ci-10:focus-visible ~ .dome-media .colour-switch label:nth-child(10),
+.ci-11:focus-visible ~ .dome-media .colour-switch label:nth-child(11) { outline: 2px solid var(--gold-d); outline-offset: 2px; }
+
+/* كل الكلام جوّه الكارت في النص: الاسم، سطر اللون، المواصفات، السعر */
+.pcard-body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 11px clamp(9px, 1.2vw, 14px) 13px; text-align: center; }
+.pcard-body .specs { justify-content: center; }
+.pcard-body h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1.35;
+}
+.pcard-pick { margin: 0; font-size: 12px; color: var(--muted); }
+.pcard-pick b { color: var(--ink); font-weight: 700; }
+.pcard-body .specs { gap: 4px; }
+.pcard-body .specs li { font-size: 11px; padding: 1px 7px; }
+.pcard-body .price { margin: auto 0 0; font-size: clamp(18px, 2vw, 22px); }
+.pcard-body .price small { font-size: 0.5em; }
+.pcard-body .btn { width: 100%; min-height: 38px; padding: 8px 10px; font-size: 12.5px; margin-top: 0; }
+
+/* ── المنتجات: قسم واحد جوّاه ثلاث فئات ─────────────────────────────── */
+.cat-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(26px, 4vw, 44px); padding: 0; }
+.cat-index a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fffdf9;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-decoration: none;
+}
+.cat-index a:hover { border-color: rgba(195, 161, 99, 0.8); background: #fff; }
+
+/* روابط سريعة في الصفحة الرئيسية: كروت بتوصّل لصفحة المنتجات */
+.qlinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.8vw, 18px); }
+@media (min-width: 820px) { .qlinks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.qlink {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: clamp(14px, 2vw, 20px);
+    background: #fffdf9;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    text-decoration: none;
+}
+.qlink:hover { border-color: rgba(195, 161, 99, 0.8); background: #fff; }
+.qlink-t {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(15px, 1.9vw, 18px);
+    line-height: 1.4;
+}
+.qlink-d { font-size: 13px; line-height: 1.7; color: var(--muted); }
+.tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--gold-d);
+    background: rgba(195, 161, 99, 0.12);
+    border: 1px solid rgba(195, 161, 99, 0.5);
+    border-radius: 999px;
+    padding: 1px 9px;
+    line-height: 1.7;
+    white-space: nowrap;
+}
+.cat { padding-top: clamp(24px, 3.4vw, 40px); border-top: 1px solid var(--line); }
+.cat + .cat { margin-top: clamp(30px, 4.4vw, 52px); }
+.cat:first-of-type { padding-top: 0; border-top: 0; }
+.cat-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: clamp(16px, 2.4vw, 26px); }
+.cat-head h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(21px, 2.6vw, 28px);
+    line-height: 1.3;
+}
+.cat-head .sec-sub { font-size: 14px; }
+.soon-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: clamp(30px, 5vw, 54px) 20px;
+    background: var(--cream-2);
+    border: 1px dashed rgba(195, 161, 99, 0.6);
+    border-radius: 6px;
+    text-align: center;
+}
+.soon-panel .rule { display: block; width: 46px; height: 1px; background: var(--gold); }
+.soon-panel.sm { padding: clamp(18px, 3vw, 26px) 16px; gap: 10px; }
+.soon-panel.sm .soon-big { font-size: clamp(16px, 2vw, 18px); }
+.soon-panel .soon-big {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(19px, 2.4vw, 23px);
+    color: var(--ink);
+}
+/* على الموبايل الفئات التلاتة بتبقى قايمة تحت بعض بعرض واحد،
+   عشان الترتيب يبان واضح وما يبقاش زرار لوحده في سطر */
+@media (max-width: 559px) {
+    .cat-index { flex-direction: column; align-items: stretch; gap: 7px; }
+    .cat-index a { justify-content: space-between; width: 100%; font-size: 13.5px; padding: 9px 16px; }
+    .cat-head { gap: 8px; }
+}
+
+/* ANTE-CSS */
+.pcard--ante .colour-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pcard--ante .colour-switch label { font-size: 10px; padding: 0 3px; white-space: nowrap; }
+
+/* ── كروت «كفر الأنتريه»: الصورة بنسبتها الطبيعية من غير قص ── */
+.pcard--ante .shot img { width: auto; max-width: 100%; margin-inline: auto; height: auto; aspect-ratio: auto; object-fit: contain; display: block; }
+.psel { display: flex; flex-direction: column; gap: 6px; }
+.psel label { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; color: var(--muted); text-align: start; }
+.psel select {
+    width: 100%; min-height: 30px; padding: 2px 4px; font: inherit; font-size: 11.5px;
+    color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 7px;
+}
+
+.pcard--ante .colour-switch { min-height: 124px; align-content: start; }
+/* ANTE2-CSS — الفوتيه كصورة صغيرة متراكبة جوه الصورة */
+.pcard--ante .shot-pair { position: relative; }
+.pcard--ante .ante-extra {
+    position: absolute; inset-inline-start: 6px; bottom: 6px; margin: 0; z-index: 2;
+    display: flex; align-items: center; gap: 4px; max-width: 64%;
+    padding: 3px 6px 3px 3px; border-radius: 9px; background: rgba(255, 255, 255, 0.92);
+    line-height: 1.15; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+.pcard--ante .ante-extra img { width: 40px; height: 50px; object-fit: contain; border-radius: 6px; display: block; }
+.pcard--ante .ante-extra span { font-size: 8.5px; color: var(--ink); text-align: start; }
+
+/* كروت صورها فيها فراغ فوق وتحت: بنعرض الصورة كاملة من غير قص */
+.pcard--ante.pcard--wide .shot img { object-fit: contain; }
+
+/* KOFERTA-CSS-START */
+/* KOFERTA-CSS — بند «كوفرتات»: صورة كاملة من غير قص + سواتش ألوان */
+.pcard--koverta .shot { background: #f6f3ee; }
+.pcard--koverta .shot img {
+    width: auto; max-width: 100%; margin-inline: auto; height: auto; aspect-ratio: auto;
+    object-fit: contain; object-position: center;
+    display: block;
+}
+.pcard--koverta .shot-pair .shot { display: block; }
+.pcard--koverta .shot-pair .shot[hidden],
+.pcard--koverta .kthumbs .kthumb[hidden] { display: none !important; }
+.pcard--koverta .kthumbs {
+    display: flex; gap: 4px;
+    margin: 6px clamp(7px, 1.1vw, 11px) 0; line-height: 0;
+}
+.pcard--koverta .kthumbs .kthumb {
+    flex: 1 1 0; min-width: 0; margin: 0; padding: 0;
+    border: 1px solid var(--line); border-radius: 6px;
+    overflow: hidden; background: #fff; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.pcard--koverta .kthumbs .kthumb.is-on { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.pcard--koverta .kthumbs img { width: 100%; height: 34px; object-fit: contain; display: block; }
+.pcard--koverta .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pcard--koverta .price--pending span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.pcard--koverta .kset {
+    margin: 0; font-size: 11px; line-height: 1.6; color: var(--muted); text-align: center;
+}
+/* سواتش الألوان في كارت البطانية — نفس شكل سواتش الأنتريه والسنبلة */
+.pcard--koverta .psel--sw { padding: 0; }
+.pcard--koverta .psel--sw > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pcard--koverta .pcard-ksw { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.pcard--koverta .pcard-ksw--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pcard--koverta .pcard-ksw--2 .ksw { height: 34px; font-size: 10.5px; padding: 0 4px; }
+.pcard--koverta .ksw {
+    display: flex; align-items: center; justify-content: center;
+    height: 28px; padding: 0 2px; margin: 0;
+    font: inherit; font-size: 10px; line-height: 1.1; text-align: center;
+    color: var(--muted); border: 1px solid var(--line); border-radius: 8px;
+    background: transparent; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+    transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pcard--koverta .ksw.is-on {
+    color: var(--ink); border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
+}
+/* KOFERTA-CSS-END */
+
+/* HOME-CSS — هيرو كلام بس + بوكسات الفئات */
+.hero--text .hero-txt {
+    max-width: 780px; margin-inline: auto; align-items: center; text-align: center;
+    padding-block: clamp(40px, 7vw, 86px);
+}
+.hero--text .lede { max-width: 54ch; }
+.hero--text .lede--soft { font-size: clamp(14.5px, 1.4vw, 16.5px); }
+.hero--text .hero-cta { justify-content: center; }
+/* MARQUEE-START — شريط الفئات اللي بيتحرك لوحده */
+.mq {
+    position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: calc(var(--pad) * -1);
+    padding-block: 2px 4px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+}
+.mq::-webkit-scrollbar { display: none; }
+.mq--ready {
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+}
+.mq--ready.is-dragging { cursor: grabbing; }
+.mq-track {
+    display: flex;
+    align-items: flex-start;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.mq--ready .mq-track {
+    will-change: transform;
+    touch-action: pan-y;
+}
+.mq--ready .mq-img img { pointer-events: none; }
+.mq--ready .mq-card,
+.mq--ready .mq-img { -webkit-user-drag: none; }
+.mq-item { flex: 0 0 auto; margin-inline-end: 14px; }
+.mq-card { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; }
+.mq-img {
+    display: block; height: 140px; border-radius: 12px;
+    border: 1px solid var(--line); background: #f6f3ee; overflow: hidden;
+    transition: border-color 0.15s ease;
+}
+.mq-img img { display: block; height: 100%; width: auto; }
+.mq-card:hover .mq-img { border-color: rgba(195, 161, 99, 0.85); }
+.mq-name {
+    display: block; margin-top: 8px; max-width: 160px;
+    font-family: var(--font-display); font-size: 14px; line-height: 1.35;
+    text-align: center; color: var(--ink);
+}
+.mq-card:hover .mq-name { color: var(--gold); }
+.mq-chip {
+    margin-top: 5px; font-size: 10.5px; font-weight: 700; color: var(--gold-d);
+    border: 1px solid rgba(195, 161, 99, 0.55); border-radius: 999px; padding: 1px 8px; line-height: 1.6;
+}
+@media (min-width: 820px) {
+    .mq-img { height: 170px; }
+    .mq-name { font-size: 15.5px; max-width: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mq { overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+    .mq-track { animation: none !important; transform: none !important; }
+    .mq-item { scroll-snap-align: start; }
+    .mq [aria-hidden="true"] { display: none; }
+}
+/* MARQUEE-END */
+
+/* HAFZAT-CSS-START */
+/* HAFZAT-CSS — كروت «حافظات»: صورة كاملة من غير قص + مربعات تصميم ومقاسات */
+.pcard--hafzat { grid-column: 1 / -1; }
+.pcard--hafzat .shot-pair .shot { display: block; }
+.pcard--hafzat .shot { background: #f6f3ee; }
+.pcard--hafzat .shot img {
+    width: 100%; height: auto; aspect-ratio: auto;
+    object-fit: contain; object-position: center;
+    display: block; background: #f6f3ee;
+}
+.pcard--hafzat .dome-media { margin: 0; padding: 0; }
+/* كروت «حافظات» في صف أفقي بيتسحب يمين وشمال */
+.plist:has(> .pcard--hafzat) {
+    display: flex; flex-wrap: nowrap; gap: 12px;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    padding: 4px 12px 14px; margin: 0 -12px;
+    scrollbar-width: thin;
+}
+.plist:has(> .pcard--hafzat) > .pcard--hafzat {
+    flex: 0 0 min(86vw, 360px); max-width: min(86vw, 360px);
+    scroll-snap-align: center;
+}
+@media (min-width: 1000px) {
+    .plist:has(> .pcard--hafzat) > .pcard--hafzat { flex: 0 0 320px; max-width: 320px; }
+}
+/* كروت «حافظات» تحت بعض، كل كارت بعرض الصفحة */
+.plist:has(> .pcard--stack) {
+    display: block; padding: 0; margin: 0; overflow: visible; scroll-snap-type: none;
+}
+.plist:has(> .pcard--stack) > .pcard--hafzat.pcard--stack {
+    flex: none; width: 100%; max-width: none; scroll-snap-align: none;
+    margin: 0 0 14px;
+}
+.plist:has(> .pcard--stack) > .pcard--hafzat.pcard--stack:last-child { margin-bottom: 0; }
+.pcard--hafzat .dthumbs {
+    display: flex; flex-wrap: nowrap; gap: 8px;
+    overflow-x: auto; overflow-y: hidden;
+    margin: 6px 0 0; padding: 0 10px 5px;
+    scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+}
+.pcard--hafzat .dthumb { flex: 0 0 64px; scroll-snap-align: start; }
+.pcard--hafzat .dthumb {
+    margin: 0; padding: 0;
+    border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    background: #fff; cursor: pointer; line-height: 0;
+    -webkit-appearance: none; appearance: none;
+}
+.pcard--hafzat .dthumb.is-on { border-color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); }
+.pcard--hafzat .dthumb img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; background: #f6f3ee; display: block; }
+.pcard--hafzat .shot img { cursor: zoom-in; }
+.hlight { position: fixed; inset: 0; z-index: 9999; background: rgba(18,16,13,0.95); display: flex; flex-direction: column; }
+.hlight-scroll { flex: 1 1 auto; overflow: auto; -webkit-overflow-scrolling: touch; padding: 6px; touch-action: pan-x pan-y; }
+.hlight-scroll img { display: block; margin: 0 auto; width: 100%; height: auto; }
+.hlight-x { position: absolute; top: 12px; left: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; color: #111; font-size: 24px; line-height: 1; cursor: pointer; }
+.hlight-z { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 2; }
+.hlight-z button { width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; color: #111; font-size: 24px; line-height: 1; cursor: pointer; }
+.pcard--hafzat .hsz {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px; margin-top: 6px;
+}
+.pcard--hafzat .hsz-b { direction: ltr;
+    height: 30px; padding: 0 2px; margin: 0;
+    font: inherit; font-size: 11px; line-height: 1;
+    color: var(--muted); background: transparent;
+    border: 1px solid var(--line); border-radius: 8px;
+    cursor: pointer; -webkit-appearance: none; appearance: none;
+    transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pcard--hafzat .hsz-b.is-on { color: var(--ink); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.pcard--hafzat .hnote {
+    margin: 7px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); text-align: center;
+}
+/* كارت مضغوط: مسافات أقل بين الصورة والشريط والعنوان والمقاسات والزر */
+.pcard--hafzat .pcard-body { gap: 5px; padding: 8px clamp(9px, 1.2vw, 14px) 10px; }
+.pcard--hafzat .hsz { margin-top: 4px; }
+.pcard--hafzat .hnote { margin-top: 4px; }
+/* HAFZAT-CSS-END */
+
+/* HAFZAT-NOSCALE-START — الصورة بحجمها الطبيعي أو أصغر: مفيش تكبير ومفيش قص */
+.pcard--hafzat .shot img {
+    width: 100%; max-width: 560px; height: auto;
+    aspect-ratio: 4 / 3;          /* إطار أفقي واحد ثابت لكل كروت الحافظات وأروال */
+    object-fit: contain;          /* الصورة كاملة جوّه الإطار، مفيش قص */
+    margin-inline: auto; background: #f6f3ee;
+}
+.pcard--hafzat .shot { background: #f6f3ee; text-align: center; }
+/* HAFZAT-NOSCALE-END */
+
+/* BRAND-START — اللوجو: وردة شفافة + الاسم بخط الموقع */
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { height: 48px; width: auto; display: block; }
+.brand-word {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 25px;
+    line-height: 1;
+    color: #8a6a2f;
+    letter-spacing: 0.01em;
+}
+@media (max-width: 560px) {
+    .brand img { height: 44px; }
+    .brand-word { font-size: 22px; }
+    .brand { gap: 8px; }
+}
+@media (min-width: 901px) {
+    .brand img { height: 52px; }
+    .brand-word { font-size: 29px; }
+}
+.foot .brand { gap: 12px; }
+.foot .brand img { height: 104px; }
+.foot .brand-word { font-size: 34px; }
+@media (max-width: 560px) {
+    .foot .brand img { height: 92px; }
+    .foot .brand-word { font-size: 30px; }
+}
+/* BRAND-END */
+
+/* NAV-START — النافبار: اللينكين جوّه كبسولة واحدة رفيعة، والصفحة الحالية مليانة كريمي */
+.nav {
+    position: relative;
+    gap: 0;
+    border: 1px solid rgba(195, 161, 99, 0.5);
+    border-radius: 999px;
+    padding: 3px;
+    margin-inline: auto;
+}
+.nav a {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-text);
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 18px;
+    border-radius: 999px;
+    transition: color 180ms cubic-bezier(0.33, 0.08, 0.24, 1), background 180ms cubic-bezier(0.33, 0.08, 0.24, 1);
+}
+.nav a:hover { color: var(--ink); background: rgba(195, 161, 99, 0.10); }
+.nav a.is-going { color: var(--ink); }
+.nav a[aria-current] { color: var(--ink); }
+.nav a[aria-current]:hover { background: transparent; }
+/* احتياطي قبل ما يشتغل الجافاسكريبت: نفس اللون مكان المؤشر */
+.nav:not(.nav--ink) a[aria-current] { background: #f2e9d7; }
+/* المؤشر الكريمي اللي بينزلق بين اللينكات */
+.nav-ink {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-radius: 999px;
+    background: #f2e9d7;
+    pointer-events: none;
+    z-index: 0;
+    transition: transform 180ms cubic-bezier(0.33, 0.08, 0.24, 1), width 180ms cubic-bezier(0.33, 0.08, 0.24, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-ink { transition: none; }
+}
+@media (min-width: 901px) {
+    .top-in { position: relative; }
+    .nav {
+        position: absolute;
+        inset-inline: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: max-content;
+        margin-inline: auto;
+    }
+}
+@media (max-width: 900px) {
+    .nav {
+        flex: 1 0 100%;
+        justify-content: center;
+        margin: 8px 0 6px;
+        padding: 3px;
+        border-top: 1px solid rgba(195, 161, 99, 0.5);
+        border-radius: 999px;
+    }
+    .nav a { flex: 1 1 0; text-align: center; padding: 8px 0; }
+}
+/* NAV-END */
+
+
+/* CART-START — السلة والبحث في الهيدر */
+.top-r { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.hbtn {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; padding: 0;
+    border-radius: 999px; border: 1px solid var(--line);
+    background: #fffdf9; color: var(--ink); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+.hbtn:hover { border-color: rgba(42, 35, 28, 0.3); }
+.hbtn:active { background: #f3ece2; }
+.hbtn .ico { display: inline-flex; line-height: 0; }
+.hbtn-badge {
+    position: absolute; top: -5px; right: -5px;
+    min-width: 18px; height: 18px; padding: 0 4px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 999px; background: var(--gold); color: #221b12;
+    border: 2px solid var(--cream);
+    font-size: 11px; font-weight: 700; line-height: 1;
+}
+.hbtn-badge[hidden] { display: none; }
+@keyframes hbump { 0% { transform: scale(1); } 40% { transform: scale(1.16); } 100% { transform: scale(1); } }
+.hbtn.bump { animation: hbump 0.34s ease; }
+@media (max-width: 560px) {
+    .hbtn { width: 34px; height: 34px; }
+}
+
+.btn--add { width: 100%; margin-top: 2px; }
+.btn--add.is-added { background: #b5924f; }
+
+body.no-scroll { overflow: hidden; }
+
+.cart-ov, .srch-ov { position: fixed; inset: 0; background: rgba(34, 27, 18, 0.42); }
+.cart-ov { z-index: 80; }
+.srch-ov { z-index: 82; }
+
+.cart {
+    position: fixed; z-index: 81;
+    left: 0; right: 0; bottom: 0;
+    max-height: 84vh;
+    display: flex; flex-direction: column;
+    background: var(--cream);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 40px rgba(34, 27, 18, 0.2);
+    transform: translateY(102%);
+    transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cart.is-open { transform: translateY(0); }
+@media (min-width: 820px) {
+    .cart {
+        inset: 0; inset-inline-start: auto; inset-inline-end: 0;
+        width: 400px; max-height: none; border-radius: 0;
+        transform: translateX(102%);
+    }
+    [dir="rtl"] .cart { transform: translateX(-102%); }
+    .cart.is-open { transform: none; }
+}
+.cart-h {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border-bottom: 1px solid var(--line);
+}
+.cart-t { margin: 0; font-family: var(--font-display); font-size: 19px; }
+.cart-x, .srch-x {
+    width: 34px; height: 34px; padding: 0;
+    border-radius: 999px; border: 1px solid var(--line);
+    background: #fffdf9; color: var(--ink);
+    font-size: 20px; line-height: 1; cursor: pointer;
+}
+.cart-body { flex: 1; overflow-y: auto; padding: 4px 18px; -webkit-overflow-scrolling: touch; }
+.cart-list { list-style: none; margin: 0; padding: 0; }
+.ci {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.ci:last-child { border-bottom: 0; }
+.ci img {
+    flex: 0 0 auto; width: 56px; height: 56px; object-fit: cover;
+    border-radius: 8px; border: 1px solid var(--line); background: #f6f3ee;
+}
+.ci-mid { flex: 1; min-width: 0; }
+.ci-n { margin: 0; font-family: var(--font-display); font-size: 14px; line-height: 1.35; }
+.ci-v { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.ci-p { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--gold-d); }
+.ci-q {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 0;
+    border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: #fffdf9;
+}
+.ci-b {
+    width: 26px; height: 26px; padding: 0; border: 0; border-radius: 999px;
+    background: transparent; color: var(--ink);
+    font-size: 16px; line-height: 1; cursor: pointer;
+}
+.ci-b:active { background: rgba(195, 161, 99, 0.22); }
+.ci-num { min-width: 16px; text-align: center; font-size: 13px; font-weight: 700; }
+.ci-x {
+    flex: 0 0 auto; width: 26px; height: 26px; padding: 0;
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 18px; line-height: 1; cursor: pointer;
+}
+.cart-empty { margin: 26px 0; text-align: center; color: var(--muted); font-size: 14px; }
+.cart-foot { padding: 12px 18px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.cart-total { margin: 0 0 10px; font-size: 14.5px; }
+.cart-total b { font-family: var(--font-display); font-size: 19px; color: var(--gold-d); }
+.cart-go { width: 100%; }
+.cart-go.is-off { opacity: 0.45; pointer-events: none; }
+
+.srch {
+    position: fixed; z-index: 83; top: 0; left: 0; right: 0;
+    max-height: 82vh;
+    display: flex; flex-direction: column;
+    background: var(--cream);
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 10px 40px rgba(34, 27, 18, 0.2);
+    transform: translateY(-102%);
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.srch.is-open { transform: translateY(0); }
+.srch-top {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px; border-bottom: 1px solid var(--line);
+}
+.srch-ico { display: inline-flex; color: var(--muted); }
+.srch-in {
+    flex: 1; min-width: 0;
+    border: 0; background: transparent; outline: none;
+    font-family: var(--font-text); font-size: 16px; color: var(--ink);
+    padding: 10px 4px;
+    -webkit-appearance: none; appearance: none;
+}
+.srch-in::-webkit-search-cancel-button { display: none; }
+.srch-res { list-style: none; margin: 0; padding: 6px 8px 12px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.sr { border-bottom: 1px solid var(--line); }
+.sr:last-child { border-bottom: 0; }
+.sr-a { display: flex; align-items: center; gap: 10px; padding: 8px 6px; text-decoration: none; color: var(--ink); }
+.sr-a:active { background: #f3ece2; border-radius: 8px; }
+.sr-a img {
+    flex: 0 0 auto; width: 46px; height: 46px; object-fit: cover;
+    border-radius: 8px; border: 1px solid var(--line); background: #f6f3ee;
+}
+.sr-mid { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sr-n { font-family: var(--font-display); font-size: 14.5px; }
+.sr-p { font-size: 12.5px; font-weight: 700; color: var(--gold-d); }
+.sr-empty { padding: 18px 8px; text-align: center; color: var(--muted); font-size: 14px; }
+.pcard.is-hit { outline: 2px solid rgba(195, 161, 99, 0.9); outline-offset: 4px; border-radius: 12px; }
+/* CART-TABS-START — تابات السلة و«طلباتي» */
+.cart-tabs { display: flex; gap: 8px; padding: 10px 18px 0; }
+.cart-tab {
+    flex: 1; padding: 8px 10px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: #fffdf9; color: var(--muted);
+    font: inherit; font-size: 13.5px; cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.cart-tab.is-on { background: var(--gold-d); border-color: var(--gold-d); color: #fff; }
+.cart-pane[hidden], .ord-pane[hidden] { display: none; }
+.ord-list { list-style: none; margin: 0; padding: 0; }
+.ord { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ord:last-child { border-bottom: 0; }
+.ord-d { margin: 0 0 7px; font-size: 12.5px; color: var(--muted); }
+.ord-i { list-style: none; margin: 0 0 7px; padding: 0; }
+.ord-i li { display: flex; align-items: baseline; gap: 8px; padding: 2px 0; font-size: 13.5px; }
+.ord-n { flex: 1; }
+.ord-q { color: var(--muted); font-size: 12.5px; }
+.ord-t { margin: 0; font-size: 13.5px; }
+.ord-t b { font-family: var(--font-display); font-size: 15px; color: var(--gold-d); }
+.ord-empty { margin: 26px 0; text-align: center; color: var(--muted); font-size: 14px; }
+/* CART-TABS-END */
+/* CART-END */
+
+/* SHIP-START — نافذة بيانات التوصيل قبل ما الطلب يروح واتساب */
+.ship-ov {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(34, 27, 18, 0.45);
+}
+.ship-ov[hidden] { display: none; }
+.ship {
+    position: fixed; z-index: 91; left: 0; right: 0; bottom: 0;
+    max-height: 92vh;
+    display: flex; flex-direction: column;
+    background: var(--cream);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 40px rgba(34, 27, 18, 0.22);
+    transform: translateY(102%);
+    transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ship:not(.is-open) { pointer-events: none; }
+.ship.is-open { transform: translateY(0); }
+@media (min-width: 820px) {
+    .ship {
+        left: 50%; right: auto; bottom: 20px; width: 460px;
+        max-height: 88vh; border-radius: 18px;
+        transform: translate(-50%, 102%);
+    }
+    .ship.is-open { transform: translate(-50%, 0); }
+}
+.ship-h {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border-bottom: 1px solid var(--line);
+}
+.ship-t { margin: 0; font-family: var(--font-display); font-size: 19px; }
+.ship-hint { margin: 0; padding: 10px 18px 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.ship-body {
+    flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 12px 18px 14px;
+}
+.ship-f { display: flex; flex-direction: column; gap: 6px; }
+.ship-l { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.ship-in {
+    width: 100%; min-height: 44px; padding: 11px 14px;
+    font: inherit; font-size: 14px; line-height: 1.45; color: var(--ink);
+    background: #fffdf9; border: 1px solid var(--line); border-radius: 12px;
+    -webkit-appearance: none; appearance: none;
+}
+.ship-in::placeholder { color: rgba(42, 35, 28, 0.38); }
+.ship-in:focus { outline: 0; border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.ship-ta { min-height: 74px; resize: vertical; }
+.ship-sel {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%232a231c' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+}
+[dir="rtl"] .ship-sel { background-position: left 14px center; padding-right: 14px; padding-left: 36px; }
+.ship-sel:disabled { opacity: 0.55; }
+.ship-sel:invalid, .ship-sel option[value=""] { color: rgba(42, 35, 28, 0.5); }
+.ship-in.is-bad { border-color: #c0654f; box-shadow: inset 0 0 0 1px rgba(192, 101, 79, 0.45); }
+.ship-err { font-size: 11.5px; line-height: 1.5; color: #9d3b2a; }
+.ship-err[hidden] { display: none; }
+.ship-foot {
+    display: grid; gap: 8px;
+    padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+}
+.ship-total { margin: 0 0 2px; font-size: 14.5px; }
+.ship-total b { font-family: var(--font-display); font-size: 19px; color: var(--gold-d); }
+.ship-send { width: 100%; }
+.ship-back { width: 100%; min-height: 42px; }
+/* SHIP-END */
+
+/* HEADER2-START — هيدر رفيع: السلة شمال، LAROSE في النص، البحث والقائمة يمين */
+.top-in {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    direction: ltr;
+    padding: 6px var(--pad);
+}
+.top-l, .top-r { flex: 1 1 0; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.top-l { justify-content: flex-start; }
+.top-r { justify-content: flex-end; }
+.top-c { flex: 0 0 auto; }
+.top .brand { gap: 7px; align-items: center; }
+.top .brand img { height: 30px; width: auto; }
+.top .brand-word {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    padding-inline-start: 0.2em;
+    text-transform: uppercase;
+    color: #8a6a2f;
+}
+@media (min-width: 900px) {
+    .top-in { padding: 9px var(--pad); gap: 12px; }
+    .top .brand img { height: 38px; }
+    .top .brand-word { font-size: 19px; letter-spacing: 0.24em; padding-inline-start: 0.24em; }
+}
+
+.bars { display: inline-flex; flex-direction: column; justify-content: center; gap: 4px; width: 18px; }
+.bars i { display: block; height: 1.5px; background: currentColor; border-radius: 2px; }
+.hbtn--menu[aria-expanded="true"] { background: #f3ece2; border-color: rgba(42, 35, 28, 0.3); }
+
+.menu {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 34px rgba(34, 27, 18, 0.12);
+}
+.menu[hidden] { display: none; }
+.menu-list { list-style: none; margin: 0; padding: 4px 0 8px; }
+.menu-list a {
+    display: block;
+    padding: 14px var(--pad);
+    font-family: var(--font-text);
+    font-size: 16.5px;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+}
+.menu-list li:last-child a { border-bottom: 0; }
+.menu-list a:active { background: #f3ece2; }
+.menu-list a[aria-current] { color: var(--gold-d); font-weight: 700; }
+
+html { scroll-padding-top: 62px; }
+@media (min-width: 900px) { html { scroll-padding-top: 78px; } }
+/* HEADER2-END */
+
+/* HERO-TONE-START — خلفية الهيرو: كريمي + رملي دافي + لمسة وردة، تدرّج هادي بلا خطوط */
+.hero--banner {
+    background-color: var(--cream);
+    background-image:
+        linear-gradient(180deg, rgba(250, 245, 239, 0.96) 0%, rgba(250, 245, 239, 0.62) 9%, rgba(250, 245, 239, 0) 30%),
+        radial-gradient(140% 110% at 2% 26%, rgba(203, 150, 134, 0.16) 0%, rgba(203, 150, 134, 0.06) 34%, rgba(203, 150, 134, 0) 62%),
+        radial-gradient(125% 105% at 100% 22%, rgba(223, 189, 140, 0.28) 0%, rgba(223, 189, 140, 0.09) 38%, rgba(223, 189, 140, 0) 66%),
+        linear-gradient(180deg, var(--cream) 0%, #f9f1e5 32%, #f6ebdc 60%, #f8f0e6 84%, var(--cream) 100%);
+}
+/* HERO-TONE-END */
+
+/* CONCEPTS-START — الشكل المقترح لأعلى الرئيسية (هيرو + شريط الفئات) */
+/* B — بانر ذهبي: هيرو دافي عليه وردة كبيرة خفيفة، والشريط على شريط غامق */
+.con-b {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(165deg, #fcf4e6 0%, #f4e7d0 46%, #efe0c6 100%);
+}
+.con-b::before {
+    content: "";
+    position: absolute;
+    top: -84px;
+    inset-inline-end: -64px;
+    width: 330px;
+    height: 330px;
+    background: url("img/larose-rose.png") no-repeat center / contain;
+    opacity: 0.12;
+    pointer-events: none;
+}
+.con-b .hero, .con-b #sections { position: relative; z-index: 1; }
+.con-b .hero-txt { gap: 18px; padding-block: clamp(32px, 7vw, 62px) clamp(26px, 4vw, 40px); }
+.con-b .hero .eyebrow {
+    display: inline-block;
+    padding: 5px 14px;
+    border: 1px solid rgba(195, 161, 99, 0.55);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.4);
+    font-size: 11.5px;
+    letter-spacing: 0.22em;
+}
+.con-b h1 { font-size: clamp(38px, 7.4vw, 64px); letter-spacing: -0.015em; }
+.con-b .hero-cta { margin-top: 2px; }
+.con-b #sections {
+    background: #241d16;
+    padding-block: clamp(22px, 4vw, 34px) clamp(26px, 5vw, 42px);
+}
+.con-b #sections .eyebrow { color: var(--gold); background: none; border: 0; padding: 0; }
+.con-b #sections h2 { color: #f6eee1; }
+.con-b #sections .sec-sub { color: #bda98f; }
+.con-b .mq-name { color: #f4ece0; }
+.con-b .mq-img { border-color: rgba(195, 161, 99, 0.38); background: #2c241b; }
+.con-b .mq-chip { color: var(--gold); border-color: rgba(195, 161, 99, 0.5); }
+.con-b .mq-card:hover .mq-name { color: var(--gold); }
+/* CONCEPTS-END */
+
+/* FRAMES-START — إطار واحد ثابت لكل صور المنتجات: 4:3، الصورة كاملة جوّه، خلفية كريمي */
+.pcard .shot img,
+.pcard .pcard-media img,
+.pcard .dome-media .shot-pair .shot img {
+    display: block;
+    width: 100%;
+    max-width: min(100%, 520px);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    object-position: center;
+    margin-inline: auto;
+    background: #f6f3ee;
+    border: 1px solid rgba(195, 161, 99, 0.26);
+    border-radius: 12px;
+}
+.pcard--koverta .shot img,
+.pcard--hafzat .shot img { background: #f6f3ee; }
+/* كارت الأروال: بقى جاليري زي كروت السجاد والحافظات (نفس إطار 4:3 ونفس العرض) */
+
+/* FOOTERMARK — شعار الفوتر بنفس معالجة الهيدر: كابيتال بمسافة حروف */
+.foot .brand-word {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding-inline-start: 0.18em;
+}
+/* FRAMES-END */
+
+/* TOPALIGN-START — الوردة في نص سطر واحد مع الزراير + حلقة شعرة حوالينها */
+.top-c { display: flex; align-items: center; }
+.top .brand { display: flex; align-items: center; }
+.top .brand img {
+    height: 26px;
+    width: 26px;
+    padding: 3px;
+    box-sizing: content-box;
+    border: 1px solid rgba(195, 161, 99, 0.5);
+    border-radius: 50%;
+    background: #fdfaf4;
+}
+@media (min-width: 900px) {
+    .top .brand img { height: 30px; width: 30px; padding: 3px; }
+}
+/* TOPALIGN-END */
+
+/* LOC-START — سطر العنوان + تنسيق صفحة «لماذا لاروز» */
+.foot-loc {
+    margin: 8px auto 0;
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 34ch;
+}
+.why { display: flex; flex-direction: column; gap: clamp(26px, 4vw, 44px); max-width: 68ch; margin-inline: auto; }
+.why-b h2 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(21px, 3.2vw, 27px);
+    line-height: 1.3;
+    color: var(--ink);
+}
+.why-b h2::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 1px;
+    margin-top: 12px;
+    background: rgba(195, 161, 99, 0.6);
+}
+.why-b p {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    line-height: 1.95;
+    color: var(--muted);
+    max-width: 62ch;
+}
+.why-b p:last-child { margin-bottom: 0; }
+.why-imgs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: clamp(30px, 5vw, 52px) 0 0;
+}
+.why-imgs figure { margin: 0; background: #f6f3ee; border: 1px solid rgba(195, 161, 99, 0.26); border-radius: 12px; overflow: hidden; }
+.why-imgs img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.why-close {
+    margin: clamp(28px, 4vw, 42px) 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(17px, 2.4vw, 21px);
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 56ch;
+}
+.why-loc { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.why-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(18px, 3vw, 26px); }
+/* LOC-END */
+
+/* footer: contact line */
+.foot-wa {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(163,132,74,.28);
+    padding-bottom: 2px;
+}
+.foot-wa:hover { color: var(--gold-d, #8a6d33); border-bottom-color: rgba(163,132,74,.6); }
+.foot-wa .num { font-size: 13px; letter-spacing: .02em; }
+
+/* POPULAR-START — «الأكثر طلبًا» في الرئيسية: نفس إطار المنتجات 4:3 ونفس لغة الكروت */
+.pop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 2.2vw, 20px);
+}
+.pop-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 8px 8px 11px;
+    background: #fffdf9;
+    border: 1px solid rgba(195, 161, 99, 0.22);
+    border-radius: 14px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .16s ease, transform .12s ease;
+}
+.pop-card:active { transform: scale(.985); }
+.pop-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pop-media { display: block; line-height: 0; }
+.pop-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    object-position: center;
+    background: #f6f3ee;
+    border: 1px solid rgba(195, 161, 99, 0.26);
+    border-radius: 10px;
+}
+.pop-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+}
+.pop-price {
+    margin-top: auto;
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: var(--gold-d);
+}
+.pop-price small { font-size: .72em; }
+@media (min-width: 720px) {
+    .pop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pop-name { font-size: 14px; }
+    .pop-price { font-size: 17px; }
+}
+/* POPULAR-END */
+
+/* HERO-WIDE-START — الهيرو على الشاشات الواسعة: عمود واحد، النص في نص الشاشة، وارتفاع مقصود */
+@media (min-width: 980px) {
+    .hero--text.hero--banner { grid-template-columns: 1fr; }
+    .hero--text.hero--banner .hero-txt {
+        max-width: 880px;
+        margin-inline: auto;
+        padding-inline: clamp(20px, 4vw, 44px);
+        padding-block: clamp(46px, 4.2vw, 60px);
+    }
+    .hero--banner ~ #sections { padding-top: clamp(34px, 3.4vw, 52px); }
+}
+/* HERO-WIDE-END */
+
+/* FEAT-START — شريط ميزات رفيع تحت البانر: توصيل + دفع عند الاستلام */
+.feat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px clamp(16px, 5vw, 52px);
+    margin: 0;
+    padding: clamp(10px, 1.4vw, 14px) var(--pad);
+    list-style: none;
+    border-block: 1px solid rgba(195, 161, 99, 0.28);
+    background: rgba(255, 255, 255, 0.42);
+}
+.feat li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: clamp(12px, 1.15vw, 13.5px);
+    color: var(--ink);
+    line-height: 1.6;
+    white-space: nowrap;
+}
+.feat svg {
+    width: 22px; height: 22px; flex: none;
+    color: var(--gold);
+    fill: none; stroke: currentColor; stroke-width: 1.7;
+    stroke-linecap: round; stroke-linejoin: round;
+}
+/* FEAT-END */
+
+/* COOK-START — أواني الطهي: سطر المحتويات تحت المواصفات + سطر ملاحظة البند */
+/* صور أواني على خلفية بيضا: الإطار مربّع زي الصورة نفسها */
+.pcard--white .pgal-slide img { object-fit: cover; background: #f6f3ee; }
+/* القطع المفردة: الصورة كاملة جوّه الإطار الأبيض، مفيش قص خالص */
+.plist--cook-ind .pcard--white .pgal-slide img { object-fit: contain; background: #f6f3ee; }
+.pcard--cook .pcard-body { gap: 6px; }
+.pcard--cook .hnote {
+    margin: 2px 0 0;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+    text-align: center;
+}
+.hnote--group {
+    margin: calc(clamp(10px, 1.6vw, 16px) * -0.4) 0 clamp(10px, 1.6vw, 16px);
+    padding-inline-start: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+/* كارت بلون واحد: الصورة ثابتة مهما اتغيّر اللون — السواتش بيغيّر الاسم والسلة بس */
+.shot-pair--single .shot--1 { display: block !important; }
+/* خمسة ألوان في كارت واحد: تلاتة في الصف واتنين تحتها، عشان ما يبقاش لون لوحده */
+.colour-switch--five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* كارت الحلة الواحد: شريط المقاسات فوق شريط الألوان، والسعر بيتبع المقاس */
+.pcard--pot .hsz {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin: 2px 0 0;
+}
+.pcard--pot .hsz-b {
+    height: 30px;
+    padding: 0 2px;
+    margin: 0;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pcard--pot .hsz-b.is-on {
+    color: var(--ink);
+    border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
+}
+.pcard--pot .colour-switch { margin: 6px 0 0; }
+/* سطر المقاس واللون بيطول مع الأسماء الطويلة: بنحجز له سطرين دايمًا عشان الكارت ما يتحركش */
+.pcard--pot .pcard-pick { min-height: 3.6em; }
+.pcard--pot .colour-switch label.is-on {
+    color: #221b12;
+    font-weight: 700;
+    background: linear-gradient(180deg, #e7cb98, #bd9350);
+    border-color: transparent;
+}
+@media (min-width: 900px) {
+    .pcard--pot .hsz { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+/* إطار واحد ثابت لصور الحلة: الصور بنسب مختلفة بكام بكسل، والإطار بيمنع الكارت يتحرك بين لون ولون */
+.pcard--pot .shot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 384 / 250;
+    object-fit: contain;
+}
+/* المقلاة الواحدة: تلات مقاسات فوق وتلات ألوان تحت — وكل لون موجود في مقاس واحد بس */
+.pcard--pan .hsz {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin: 2px 0 0;
+}
+.pcard--pan .hsz-b {
+    height: 30px;
+    padding: 0 2px;
+    margin: 0;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pcard--pan .hsz-b.is-on {
+    color: var(--ink);
+    border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
+}
+.pcard--pan .colour-switch { margin: 6px 0 0; }
+.pcard--pan .pcard-pick { min-height: 3.6em; }
+.pcard--pan .colour-switch label.is-on {
+    color: #221b12;
+    font-weight: 700;
+    background: linear-gradient(180deg, #e7cb98, #bd9350);
+    border-color: transparent;
+}
+/* ملاحظة السعر في القطع الفردية */
+.price-note {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #6a5b49;
+    text-align: center;
+}
+/* القطع الفردية: كل الكروت بنفس حجم كروت الأطقم — مفيش كارت بعرض الصف */
+/* القطع المفردة: كل كارت بطوله الطبيعي، من غير ما يتمطّط لطول أطول كارت في الصف */
+.plist--cook-ind { grid-auto-rows: auto; align-items: start; }
+@media (min-width: 560px) and (max-width: 1199px) {
+    .plist--cook-ind { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+    .plist--cook-ind { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    /* الكارت بقى أضيق في صف الخمسة: شريط مقاسات الحلة 3+2 بدل 5 في سطر عشان الاسم ما يتكسرش */
+    .plist--cook-ind #p-44 .hsz { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* COOK-END */
+
+/* GAL-START — كارت السجاد: سكرول أفقي طبيعي بـ scroll-snap، صورة لكل شريحة، والنقط وسطر اللون من موضع السكرول */
+.pgal-wrap { position: relative; }
+.pgal {
+    position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    /* لازم نسمح بالسحب الأفقي الأصلي (pan-y لوحدها كانت بتمنع سحب الشريط على اللمس) */
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border-radius: 12px;
+    cursor: grab;
+}
+.pgal::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.pgal-track { display: flex; }
+.pgal-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+    scroll-snap-align: center;
+    /* خلفية محايدة بدل الأبيض لو الصورة لسه بتتحمّل */
+    background: #efe8dc;
+    border-radius: 12px;
+}
+.pgal-slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    object-position: center;
+    background: #f6f3ee;
+    border: 1px solid rgba(195, 161, 99, 0.26);
+    border-radius: 12px;
+}
+/* النقط */
+.pgal-dots { display: flex; direction: ltr; gap: 5px; justify-content: center; align-items: center; margin-top: 8px; }
+.pgal-dot {
+    width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%;
+    background: rgba(42, 35, 28, 0.18); cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+.pgal-dot.is-on { background: var(--gold); transform: scale(1.25); }
+/* أسهم التنقل فوق الصورة: تظهر على اللابتوب وتختفي على اللمس، وما بتدفعش الليّاوت */
+.pgal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(42, 35, 28, 0.42);
+    color: #fffdf9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    opacity: 0.9;
+    transition: background 0.16s ease, opacity 0.16s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.pgal-nav:hover { background: rgba(42, 35, 28, 0.62); opacity: 1; }
+.pgal-nav:disabled { opacity: 0.28; cursor: default; }
+.pgal-nav--prev { left: 6px; }
+.pgal-nav--next { right: 6px; }
+@media (hover: none), (pointer: coarse) { .pgal-nav { display: none; } }
+/* كروت سجاد الصلاة: صور طولية 4:5 وكارت مشدود من غير فراغ */
+.pcard--rug .pgal-slide img,
+.pcard--printed .pgal-slide img { aspect-ratio: 4 / 5; }
+.pcard--rug .pgal { border-radius: 10px; }
+.pcard--rug .pgal-slide img { border-radius: 10px; }
+.pcard--rug .pgal-slide { border-radius: 10px; }
+.pcard--rug .pgal-dots { margin-top: 6px; gap: 4px; }
+.pcard--rug .pgal-dot { width: 5px; height: 5px; }
+.pcard--rug .pcard-body { gap: 5px; padding: 8px 9px 10px; }
+.pcard--rug .pcard-body h3 { font-size: clamp(13px, 1.4vw, 15px); line-height: 1.35; }
+.pcard--rug .pcard-pick { font-size: 11.5px; }
+.pcard--rug .pcard-body .specs { gap: 3px; align-items: flex-start; align-content: center; }
+.pcard--rug .pcard-body .specs li { font-size: 10px; padding: 1px 6px; }
+.pcard--rug .pcard-body .price { font-size: clamp(16px, 1.7vw, 19px); }
+.pcard--rug .pcard-body .btn { min-height: 34px; font-size: 12px; }
+/* كروت الألوان في المفروشات وأواني الطهي: نفس شكل كروت السجاد المشدودة (من غير تغيير نسبة الصورة) */
+.pcard--gal .pgal { border-radius: 10px; }
+.pcard--gal .pgal-slide img { border-radius: 10px; }
+.pcard--gal .pgal-dots { margin-top: 6px; gap: 4px; }
+.pcard--gal .pgal-dot { width: 5px; height: 5px; }
+.pcard--gal .pcard-body { gap: 5px; padding: 8px 9px 10px; }
+.pcard--gal .pcard-body h3 { font-size: clamp(13px, 1.4vw, 15px); line-height: 1.35; }
+.pcard--gal .pcard-pick { font-size: 11.5px; }
+.pcard--gal .pcard-body .specs { gap: 3px; align-items: flex-start; align-content: center; }
+.pcard--gal .pcard-body .specs li { font-size: 10px; padding: 1px 6px; }
+.pcard--gal .pcard-body .price { font-size: clamp(16px, 1.7vw, 19px); }
+.pcard--gal .pcard-body .btn { min-height: 34px; font-size: 12px; }
+.pcard--gal .hsz-b { font-size: 10px; padding: 3px 6px; }
+/* الاسم بيتغيّر مع الصورة: بنحجز سطرين عشان الكارت ما يترفعش وينزل */
+.pcard--printed h3 { min-height: 2.8em; }
+/* كارت المقلاة على الموبايل: المقاس في سطر واللون في سطر بدل ما السطر يتكسر في نصه */
+@media (max-width: 559px) {
+    .pcard--pan .pcard-pick .pk { display: block; }
+    .pcard--pan .pcard-pick .pd { display: none; }
+}
+/* عدّاد التصاميم بدل النقط في كروت الحافظات */
+.pgal-count { display: block; width: max-content; margin: 7px auto 0; padding: 2px 10px; border: 1px solid rgba(195, 161, 99, 0.34); border-radius: 999px; background: #fffdf9; direction: ltr; unicode-bidi: bidi-override; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #6b5f4d; }
+.pcard--hafzat .pgal { border-radius: 10px; }
+/* GAL-END */
+
+/* QSTEP-START — عدّاد الكمية جنب «أضف إلى السلة» */
+.qstep { display: flex; direction: ltr; align-items: center; gap: 6px; width: 100%; min-height: 38px; }
+.qstep[hidden] { display: none !important; }
+.btn--add[hidden] { display: none !important; }
+.qstep-b {
+    flex: 0 0 auto; width: 34px; height: 34px; padding: 0; border-radius: 9px;
+    border: 1px solid rgba(195, 161, 99, 0.5); background: #fffdf9; color: var(--ink);
+    font-size: 18px; line-height: 1; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+}
+.qstep-b:disabled { opacity: 0.35; cursor: default; }
+.qstep-n {
+    flex: 1 1 auto; text-align: center; font-size: 15px; font-weight: 700;
+    color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.qstep-ok {
+    flex: 0 0 auto; min-width: 46px; height: 34px; padding: 0 12px; border: 0; border-radius: 9px;
+    background: var(--gold); color: #fffdf9; font-size: 16px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+}
+/* QSTEP-END */
+
+/* HERO-PHOTO-START — هيرو بصورة: الصورة كاملة على الديسكتوب، وقصّة ٤:٣ على الموبايل، والنص بره الصورة */
+.hero--photo { position: relative; display: block; background: var(--cream); }
+.hero-photo { margin: 0; line-height: 0; }
+.hero-photo img { display: block; width: 100%; height: auto; }
+.hero-panel {
+    padding: clamp(18px, 4vw, 30px) var(--pad) clamp(22px, 4vw, 34px);
+    display: grid;
+    gap: 9px;
+    justify-items: center;
+    text-align: center;
+}
+.hero--photo .lede { max-width: 44ch; }
+.hero--photo .hero-cta { justify-content: center; }
+@media (max-width: 899px) {
+    .hero-photo img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 62% 42%; }
+}
+@media (min-width: 900px) {
+    .hero-panel {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: auto;
+        width: min(44%, 600px);
+        align-content: center;
+        justify-items: start;
+        text-align: start;
+        background: linear-gradient(90deg,
+            rgba(250, 245, 239, 0.98) 0%,
+            rgba(250, 245, 239, 0.95) 62%,
+            rgba(250, 245, 239, 0.6) 84%,
+            rgba(250, 245, 239, 0) 100%);
+        padding-inline-start: max(var(--pad), calc((100vw - var(--wrap)) / 2));
+        padding-inline-end: 22px;
+        padding-bottom: clamp(70px, 14vh, 170px);
+    }
+    .hero--photo .hero-cta { justify-content: flex-start; }
+}
+/* HERO-PHOTO-END */
+
+/* FEAT-STRONG-START — شريط الثقة تحت الهيرو أوضح */
+.feat--strong {
+    background: #fbf5ea;
+    border-block: 1px solid rgba(195, 161, 99, 0.3);
+    padding-block: clamp(12px, 1.8vw, 16px);
+}
+.feat--strong li { font-size: clamp(13px, 1.3vw, 15px); font-weight: 600; color: var(--ink); }
+/* FEAT-STRONG-END */
+
+/* FOOT-NAV-START — لينكات الفوتر لصفحات موجودة */
+.foot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px clamp(14px, 2.4vw, 26px);
+    margin: clamp(14px, 2.4vw, 22px) 0 4px;
+    padding-top: clamp(14px, 2.4vw, 20px);
+    border-top: 1px solid var(--line);
+    width: 100%;
+}
+.foot-nav a {
+    font-size: 13px;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 4px 2px;
+    border-bottom: 1px solid transparent;
+}
+.foot-nav a:hover { border-bottom-color: var(--gold); }
+/* FOOT-NAV-END */
+
+/* POP-NOTE: محذوف */
+
+/* WHY-BAND-START — «لماذا لاروز» في الرئيسية: وردة صغيرة، عنوان، وتلات كروت هادية بأيقونات دهبي */
+.why-band {
+    background: var(--cream-2);
+    border-top: 1px solid var(--line);
+    padding-block: clamp(36px, 5vw, 64px);
+}
+.why-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(22px, 3vw, 34px);
+}
+.why-rose {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    opacity: .85;
+}
+.why-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.6vw, 28px);
+    font-weight: 600;
+    color: var(--ink);
+    text-align: center;
+}
+.why-list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    display: grid;
+    gap: clamp(10px, 1.6vw, 18px);
+    max-width: 1000px;
+}
+.why-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: clamp(22px, 3vw, 34px) 16px;
+    background: #fffdf9;
+    border: 1px solid rgba(195, 161, 99, 0.22);
+    border-radius: 16px;
+    text-align: center;
+}
+.why-ico {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--cream-2);
+    border: 1px solid rgba(195, 161, 99, 0.35);
+    color: var(--gold-d);
+}
+.why-ico svg { width: 23px; height: 23px; display: block; }
+.why-t {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--ink);
+    font-weight: 500;
+    max-width: 18ch;
+}
+@media (min-width: 720px) {
+    .why-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .why-list li { padding: clamp(28px, 3vw, 38px) 22px; }
+    .why-t { font-size: 16.5px; }
+}
+/* WHY-BAND-END */
+
+
+/* SOCIAL-CSS — لينكات السوشيال في الفوتر: أيقونة صغيرة زي باقي اللينكات */
+.foot-social { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; }
+.foot-social .soc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line, #e4ddcf);
+    border-radius: 999px;
+    background: #fffdf9;
+    color: var(--ink, #2b2b2b);
+    text-decoration: none;
+    transition: color .18s, border-color .18s, background .18s;
+}
+.foot-social .soc:hover { color: var(--gold, #c3a163); border-color: rgba(195, 161, 99, .8); background: #fff; }
+.foot-social .soc:focus-visible { outline: 2px solid var(--gold, #c3a163); outline-offset: 2px; }
+
+
+/* SEO-LINK — اسم المنتج لينك حقيقي لصفحة المنتج، بنفس الشكل بالظبط */
+.pcard-body h3 a { color: inherit; text-decoration: none; }
+.pcard-body h3 a:hover { color: inherit; text-decoration: none; }
+.pcard-body h3 a:focus-visible { outline: 2px solid var(--gold, #c3a163); outline-offset: 2px; border-radius: 3px; }
