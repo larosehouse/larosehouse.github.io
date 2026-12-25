@@ -896,7 +896,10 @@ try {
     btn.addEventListener('click', function () {
         var url = location.href.split('#')[0];
         if (navigator.share) {
-            navigator.share({ title: name, url: url }).catch(function () {});
+            navigator.share({ title: name, url: url }).catch(function (err) {
+                if (err && err.name === 'AbortError') { return; }
+                copy(url);
+            });
             return;
         }
         copy(url);
