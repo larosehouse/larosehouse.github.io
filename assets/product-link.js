@@ -12,7 +12,8 @@
         function go() {
             if (went) { return; }
             went = true;
-            window.location.href = '/product/' + card.id + '.html';
+            var en = (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0;
+            window.location.href = (en ? '/en/product/' : '/product/') + card.id + '.html';
         }
         function isControl(el) {
             return !!(el && el.closest && el.closest('a,button,select,input,label,option,.pgal-dot,.hsz-b,.ksw,.dthumb,.pgal-nav'));

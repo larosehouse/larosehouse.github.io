@@ -857,3 +857,51 @@ try {
     setTimeout(fitGal, 1500);
   });
 } catch (e) {}
+
+/* SHARE — زرار مشاركة المنتج (share sheet على الموبايل، ونسخ اللينك على الديسكتوب) */
+(function () {
+    var card = document.querySelector('main .pdp .pcard');
+    if (!card) { return; }
+    var body = card.querySelector('.pcard-body');
+    if (!body) { return; }
+    var en = (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0;
+    var h3 = card.querySelector('h3');
+    var name = h3 ? h3.textContent.replace(/\s+/g, ' ').trim() : document.title;
+    var wrapEl = document.createElement('div');
+    wrapEl.className = 'pdp-share-wrap';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pdp-share';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/>' +
+        '<path d="M8.3 10.7 15.7 6.3M8.3 13.3l7.4 4.4"/></svg><span>' +
+        (en ? 'Share this product' : 'شارك المنتج') + '</span>';
+    var msg = document.createElement('span');
+    msg.className = 'pdp-share-msg';
+    msg.hidden = true;
+    msg.textContent = en ? 'Link copied ✓' : 'تم نسخ اللينك ✓';
+    function copy(url) {
+        function ok() { msg.hidden = false; window.setTimeout(function () { msg.hidden = true; }, 2200); }
+        function fb() {
+            var t = document.createElement('textarea');
+            t.value = url; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+            document.body.appendChild(t); t.select();
+            try { document.execCommand('copy'); ok(); } catch (e) {}
+            document.body.removeChild(t);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(ok, fb);
+        } else { fb(); }
+    }
+    btn.addEventListener('click', function () {
+        var url = location.href.split('#')[0];
+        if (navigator.share) {
+            navigator.share({ title: name, url: url }).catch(function () {});
+            return;
+        }
+        copy(url);
+    });
+    wrapEl.appendChild(btn);
+    wrapEl.appendChild(msg);
+    body.appendChild(wrapEl);
+})();
