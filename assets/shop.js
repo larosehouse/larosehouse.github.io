@@ -40,8 +40,11 @@
             cityWait: 'اختر المحافظة الأول', errGov: 'من فضلك اختر المحافظة', errCity: 'من فضلك اختر المدينة',
             errName: 'من فضلك اكتب الاسم', errPhone: 'من فضلك اكتب رقم الهاتف',
             errPhoneBad: 'رقم الهاتف غير صحيح', errAddress: 'من فضلك اكتب العنوان',
+            errPhoneStart: 'لازم يبدأ بـ 01', errPhoneLen: 'لازم يكون ١١ رقم',
+            errPhoneBoth: 'لازم يبدأ بـ 01 ويكون ١١ رقم',
             shipHead: 'بيانات التوصيل', msgName: 'الاسم', msgPhone: 'الهاتف', msgAddress: 'العنوان', msgNotes: 'ملاحظات',
             orders: 'طلباتي', ordersEmpty: 'لا توجد طلبات سابقة', orderNo: 'طلب',
+            browse: 'تصفّح المنتجات',
             consent: 'بإرسال الطلب، أنت موافق إننا نستخدم اسمك ورقمك وعنوانك لتوصيل الطلب.',
             consentLink: 'سياسة الخصوصية', errConsent: 'لازم توافق على سياسة الخصوصية الأول'
         },
@@ -61,8 +64,11 @@
             cityWait: 'Choose a governorate first', errGov: 'Please choose your governorate', errCity: 'Please choose your city',
             errName: 'Please enter your name', errPhone: 'Please enter your phone number',
             errPhoneBad: 'That phone number looks wrong', errAddress: 'Please enter your address',
+            errPhoneStart: 'It has to start with 01', errPhoneLen: 'It has to be 11 digits',
+            errPhoneBoth: 'It has to start with 01 and be 11 digits',
             shipHead: 'Delivery details', msgName: 'Name', msgPhone: 'Phone', msgAddress: 'Address', msgNotes: 'Notes',
             orders: 'My orders', ordersEmpty: 'No past orders yet', orderNo: 'Order',
+            browse: 'Browse products',
             consent: 'By sending the order you agree that we use your name, phone and address to deliver it.',
             consentLink: 'Privacy policy', errConsent: 'Please agree to the privacy policy first'
         }
@@ -368,8 +374,10 @@
         '<button class="cart-tab is-on" type="button" role="tab" data-tab="cart">' + S.cart + '</button>' +
         '<button class="cart-tab" type="button" role="tab" data-tab="orders">' + S.orders + '</button></div>' +
         '<div class="cart-body">' +
-        '<div class="cart-pane"><ul class="cart-list"></ul><p class="cart-empty">' + S.empty + '</p></div>' +
-        '<div class="ord-pane" hidden><ul class="ord-list"></ul><p class="ord-empty">' + S.ordersEmpty + '</p></div>' +
+        '<div class="cart-pane"><ul class="cart-list"></ul><p class="cart-empty">' + S.empty + '</p>' +
+        '<a class="btn cart-empty-btn" href="/products.html" data-empty-cta="cart">' + S.browse + '</a></div>' +
+        '<div class="ord-pane" hidden><ul class="ord-list"></ul><p class="ord-empty">' + S.ordersEmpty + '</p>' +
+        '<a class="btn cart-empty-btn" href="/products.html" data-empty-cta="orders">' + S.browse + '</a></div>' +
         '</div>' +
         '<div class="cart-foot"><p class="cart-total">' + S.total + ': <b>0</b> ' + S.cur + '</p>' +
         '<a class="btn cart-go" href="#" target="_blank" rel="noopener">' + S.checkout + '</a></div>';
@@ -377,6 +385,8 @@
     doc.body.appendChild(cart);
     var listEl = cart.querySelector('.cart-list');
     var emptyEl = cart.querySelector('.cart-empty');
+    var cartCta = cart.querySelector('[data-empty-cta="cart"]');
+    var ordCta = cart.querySelector('[data-empty-cta="orders"]');
     var totalEl = cart.querySelector('.cart-total b');
     var goEl = cart.querySelector('.cart-go');
     var tabsEl = [].slice.call(cart.querySelectorAll('.cart-tab'));
@@ -439,6 +449,7 @@
             ordListEl.appendChild(li);
         });
         ordEmptyEl.hidden = a.length > 0;
+        if (ordCta) { ordCta.hidden = a.length > 0; }
         ordListEl.hidden = a.length === 0;
     }
     var cartTitleEl = cart.querySelector('.cart-t');
@@ -492,6 +503,7 @@
             listEl.appendChild(li);
         });
         emptyEl.hidden = items.length > 0;
+        if (cartCta) { cartCta.hidden = items.length > 0; }
         listEl.hidden = items.length === 0;
         totalEl.textContent = total();
         goEl.setAttribute('href', waHref());
@@ -755,7 +767,15 @@
         var bad = null;
         if (!d.name) { setErr('name', S.errName); bad = bad || fName; }
         if (!d.phone) { setErr('phone', S.errPhone); bad = bad || fPhone; }
-        else if (!/^01[0125]\d{8}$/.test(digits(d.phone))) { setErr('phone', S.errPhoneBad); bad = bad || fPhone; }
+        else {
+            var pd = digits(d.phone);
+            var pStart = !/^01/.test(pd);
+            var pLen = pd.length !== 11;
+            if (pStart && pLen) { setErr('phone', S.errPhoneBoth); bad = bad || fPhone; }
+            else if (pStart) { setErr('phone', S.errPhoneStart); bad = bad || fPhone; }
+            else if (pLen) { setErr('phone', S.errPhoneLen); bad = bad || fPhone; }
+            else if (!/^01[0125]\d{8}$/.test(pd)) { setErr('phone', S.errPhoneBad); bad = bad || fPhone; }
+        }
         if (!gov) { setErr('gov', S.errGov); bad = bad || fGov; }
         if (!city) { setErr('city', S.errCity); bad = bad || fCity; }
         if (!details) { setErr('address', S.errAddress); bad = bad || fAddr; }
