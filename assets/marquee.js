@@ -24,7 +24,7 @@
     var sign = getComputedStyle(mq).direction === 'rtl' ? 1 : -1;
     var half = 0, tx = 0, velocity = 0, ramp = 0, resumeAt = 0;
     var dragging = false, pointerId = null;
-    var startX = 0, startTx = 0, moved = 0, samples = [], suppressClick = false;
+    var startX = 0, startTx = 0, moved = 0, samples = [], suppressClick = false, captured = false;
     var lastFrame = 0;
 
     function autoSpeed() { return window.innerWidth < 820 ? 38 : 52; }
@@ -79,13 +79,18 @@
         startTx = tx;
         samples = [{ x: e.clientX, t: e.timeStamp }];
         mq.classList.add('is-dragging');
-        try { mq.setPointerCapture(e.pointerId); } catch (err) {}
     });
 
     mq.addEventListener('pointermove', function (e) {
         if (!dragging || e.pointerId !== pointerId) return;
         var dx = e.clientX - startX;
         if (Math.abs(dx) > moved) moved = Math.abs(dx);
+        /* مش بنمسك المؤشر غير لما يبقى ده سحب حقيقي — المسك من أول لمسة بيمنع
+           الكليك إنه يوصل للينك جوه الكارت، فالكارت مبيفتحش */
+        if (!captured && Math.abs(dx) > 6) {
+            captured = true;
+            try { mq.setPointerCapture(e.pointerId); } catch (err) {}
+        }
         tx = norm(startTx + dx);
         apply();
         samples.push({ x: e.clientX, t: e.timeStamp });
@@ -97,7 +102,10 @@
         if (e && e.pointerId !== pointerId) return;
         dragging = false;
         mq.classList.remove('is-dragging');
-        try { mq.releasePointerCapture(pointerId); } catch (err) {}
+        if (captured) {
+            try { mq.releasePointerCapture(pointerId); } catch (err) {}
+            captured = false;
+        }
 
         velocity = 0;
         if (samples.length >= 2) {
