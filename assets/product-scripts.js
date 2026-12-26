@@ -928,7 +928,7 @@ try {
       'You can exchange or return the item within 14 days of receiving it, no reason needed, and we refund you.',
       'The item must be in its original condition and packaging.',
       'Custom-sized items made to your order are not returnable.',
-      'If the item is faulty or not as described: exchange or full refund within 30 days, shipping on us.',
+      'If the item is faulty or not as described: exchange or full refund.',
       'Contact for returns: WhatsApp 0114 430 2173'
     ]
   } : {
@@ -944,7 +944,7 @@ try {
       'تقدر تستبدل أو ترجع المنتج خلال ١٤ يوم من يوم ما تستلمه، من غير ما تذكر سبب، ونرجّعلك فلوسك.',
       'المنتج لازم يكون بحالته الأصلية وبتغليفه.',
       'المنتجات المخصصة بمقاسات حسب طلبك مش بترجع.',
-      'لو المنتج فيه عيب أو وصل مش زي الوصف: استبدال أو استرداد كامل خلال ٣٠ يوم، والشحن علينا.',
+      'لو المنتج فيه عيب أو وصل مش زي الوصف: استبدال أو استرداد كامل.',
       'للتواصل والاسترجاع: واتساب 0114 430 2173'
     ]
   };
