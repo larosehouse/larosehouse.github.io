@@ -7,7 +7,7 @@
 .cat-index a.is-on:hover {
     background: var(--gold, #c3a163);
     border-color: var(--gold, #c3a163);
-    color: #fffdf9;
+    color: var(--on-gold);
 }
 
 @media (max-width: 559px) {
