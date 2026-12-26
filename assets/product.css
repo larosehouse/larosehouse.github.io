@@ -33,11 +33,11 @@
 .pdp .pcard-body { min-width: 0; }
 .pdp .pgal { width: 100%; }
 .pdp .pgal-track { width: 100%; }
-.pdp .pgal { border-radius: 14px; }
+.pdp .pgal { border-radius: 12px; }
 .pdp .pgal-slide img {
     width: 100%; height: auto; max-height: 70vh;
     aspect-ratio: auto;   /* الصورة تاخد نسبتها الطبيعية، مش مقصوصة */
-    object-fit: contain; background: var(--surface-2); border-radius: 14px;
+    object-fit: contain; background: var(--surface-2); border-radius: 12px;
 }
 .pdp .pgal-count { margin-top: 8px; }
 

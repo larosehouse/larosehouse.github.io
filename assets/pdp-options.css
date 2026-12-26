@@ -19,7 +19,7 @@
     width: 44px; height: 44px;
     padding: 0;
     border: 1px solid rgba(195, 161, 99, .45);
-    border-radius: 10px;
+    border-radius: 8px;
     background: var(--surface-2);
     overflow: hidden;
     cursor: pointer;
@@ -42,7 +42,7 @@
     padding: 22px 20px 20px;
     background: var(--surface);
     border: 1px solid var(--line, #ece3d6);
-    border-radius: 18px;
+    border-radius: 16px;
 }
 .pdp-love .pdp-h2 { margin: 0 0 14px; }
 .pdp-love-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }

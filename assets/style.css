@@ -323,7 +323,7 @@ h2 {
     height: 100%;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 16px;
     overflow: hidden;
 }
 .colour-input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; pointer-events: none; }
@@ -608,7 +608,7 @@ h2 {
     padding: clamp(14px, 2vw, 20px);
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 12px;
     color: var(--ink);
     text-decoration: none;
 }
@@ -657,7 +657,7 @@ h2 {
     padding: clamp(30px, 5vw, 54px) 20px;
     background: var(--cream-2);
     border: 1px dashed rgba(195, 161, 99, 0.6);
-    border-radius: 6px;
+    border-radius: 8px;
     text-align: center;
 }
 .soon-panel .rule { display: block; width: 46px; height: 1px; background: var(--gold); }
@@ -688,7 +688,7 @@ h2 {
 .psel label { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; color: var(--muted); text-align: start; }
 .psel select {
     width: 100%; min-height: 30px; padding: 2px 4px; font: inherit; font-size: 11.5px;
-    color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px;
+    color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
 }
 
 .pcard--ante .colour-switch { min-height: 124px; align-content: start; }
@@ -697,10 +697,10 @@ h2 {
 .pcard--ante .ante-extra {
     position: absolute; inset-inline-start: 6px; bottom: 6px; margin: 0; z-index: 2;
     display: flex; align-items: center; gap: 4px; max-width: 64%;
-    padding: 3px 6px 3px 3px; border-radius: 9px; background: rgba(255, 255, 255, 0.92);
+    padding: 4px 6px 4px 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.92);
     line-height: 1.15; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
 }
-.pcard--ante .ante-extra img { width: 40px; height: 50px; object-fit: contain; border-radius: 6px; display: block; }
+.pcard--ante .ante-extra img { width: 40px; height: 50px; object-fit: contain; border-radius: 8px; display: block; }
 .pcard--ante .ante-extra span { font-size: 8.5px; color: var(--ink); text-align: start; }
 
 /* كروت صورها فيها فراغ فوق وتحت: بنعرض الصورة كاملة من غير قص */
@@ -723,7 +723,7 @@ h2 {
 }
 .pcard--koverta .kthumbs .kthumb {
     flex: 1 1 0; min-width: 0; margin: 0; padding: 0;
-    border: 1px solid var(--line); border-radius: 6px;
+    border: 1px solid var(--line); border-radius: 8px;
     overflow: hidden; background: var(--surface); cursor: pointer; -webkit-appearance: none; appearance: none;
 }
 .pcard--koverta .kthumbs .kthumb.is-on { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
@@ -801,7 +801,7 @@ h2 {
 .mq-item { flex: 0 0 auto; margin-inline-end: 14px; }
 .mq-card { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; }
 .mq-img {
-    display: block; height: 140px; border-radius: 12px;
+    display: block; height: 140px; border-radius: 16px;
     border: 1px solid var(--line); background: var(--surface-2); overflow: hidden;
     transition: border-color 0.15s ease;
 }
@@ -873,7 +873,7 @@ h2 {
 .pcard--hafzat .dthumb { flex: 0 0 64px; scroll-snap-align: start; }
 .pcard--hafzat .dthumb {
     margin: 0; padding: 0;
-    border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
     background: var(--surface); cursor: pointer; line-height: 0;
     -webkit-appearance: none; appearance: none;
 }
@@ -1059,7 +1059,7 @@ body.no-scroll { overflow: hidden; }
     max-height: 84vh;
     display: flex; flex-direction: column;
     background: var(--cream);
-    border-radius: 18px 18px 0 0;
+    border-radius: 16px 16px 0 0;
     box-shadow: 0 -10px 40px rgba(34, 27, 18, 0.2);
     transform: translateY(102%);
     transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -1130,7 +1130,7 @@ body.no-scroll { overflow: hidden; }
     max-height: 82vh;
     display: flex; flex-direction: column;
     background: var(--cream);
-    border-radius: 0 0 18px 18px;
+    border-radius: 0 0 16px 16px;
     box-shadow: 0 10px 40px rgba(34, 27, 18, 0.2);
     transform: translateY(-102%);
     transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -1199,7 +1199,7 @@ body.no-scroll { overflow: hidden; }
     max-height: 92vh;
     display: flex; flex-direction: column;
     background: var(--cream);
-    border-radius: 18px 18px 0 0;
+    border-radius: 16px 16px 0 0;
     box-shadow: 0 -10px 40px rgba(34, 27, 18, 0.22);
     transform: translateY(102%);
     transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -1209,7 +1209,7 @@ body.no-scroll { overflow: hidden; }
 @media (min-width: 820px) {
     .ship {
         left: 50%; right: auto; bottom: 20px; width: 460px;
-        max-height: 88vh; border-radius: 18px;
+        max-height: 88vh; border-radius: 16px;
         transform: translate(-50%, 102%);
     }
     .ship.is-open { transform: translate(-50%, 0); }
@@ -1462,7 +1462,7 @@ html { scroll-padding-top: 62px; }
     gap: 12px;
     margin: clamp(30px, 5vw, 52px) 0 0;
 }
-.why-imgs figure { margin: 0; background: var(--surface-2); border: 1px solid rgba(195, 161, 99, 0.26); border-radius: 12px; overflow: hidden; }
+.why-imgs figure { margin: 0; background: var(--surface-2); border: 1px solid rgba(195, 161, 99, 0.26); border-radius: 16px; overflow: hidden; }
 .why-imgs img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
 .why-close {
     margin: clamp(28px, 4vw, 42px) 0 0;
@@ -1503,7 +1503,7 @@ html { scroll-padding-top: 62px; }
     padding: 8px 8px 11px;
     background: var(--surface);
     border: 1px solid rgba(195, 161, 99, 0.22);
-    border-radius: 14px;
+    border-radius: 16px;
     text-align: center;
     text-decoration: none;
     color: inherit;
@@ -1522,7 +1522,7 @@ html { scroll-padding-top: 62px; }
     object-position: center;
     background: var(--surface-2);
     border: 1px solid rgba(195, 161, 99, 0.26);
-    border-radius: 10px;
+    border-radius: 12px;
 }
 .pop-name {
     font-size: 13px;
@@ -1729,7 +1729,7 @@ html { scroll-padding-top: 62px; }
     scroll-behavior: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    border-radius: 12px;
+    border-radius: 16px;
     cursor: grab;
 }
 .pgal::-webkit-scrollbar { display: none; width: 0; height: 0; }
@@ -1741,7 +1741,7 @@ html { scroll-padding-top: 62px; }
     scroll-snap-align: center;
     /* خلفية محايدة بدل الأبيض لو الصورة لسه بتتحمّل */
     background: var(--surface-2);
-    border-radius: 12px;
+    border-radius: 16px;
 }
 .pgal-slide img {
     display: block;
@@ -1752,7 +1752,7 @@ html { scroll-padding-top: 62px; }
     object-position: center;
     background: var(--surface-2);
     border: 1px solid rgba(195, 161, 99, 0.26);
-    border-radius: 12px;
+    border-radius: 16px;
 }
 /* النقط */
 .pgal-dots { display: flex; direction: ltr; gap: 5px; justify-content: center; align-items: center; margin-top: 8px; }
@@ -1793,9 +1793,9 @@ html { scroll-padding-top: 62px; }
 /* كروت سجاد الصلاة: صور طولية 4:5 وكارت مشدود من غير فراغ */
 .pcard--rug .pgal-slide img,
 .pcard--printed .pgal-slide img { aspect-ratio: 4 / 5; }
-.pcard--rug .pgal { border-radius: 10px; }
-.pcard--rug .pgal-slide img { border-radius: 10px; }
-.pcard--rug .pgal-slide { border-radius: 10px; }
+.pcard--rug .pgal { border-radius: 16px; }
+.pcard--rug .pgal-slide img { border-radius: 16px; }
+.pcard--rug .pgal-slide { border-radius: 16px; }
 .pcard--rug .pgal-dots { margin-top: 6px; gap: 4px; }
 .pcard--rug .pgal-dot { width: 5px; height: 5px; }
 .pcard--rug .pcard-body { gap: 5px; padding: 8px 9px 10px; }
@@ -1806,8 +1806,8 @@ html { scroll-padding-top: 62px; }
 .pcard--rug .pcard-body .price { font-size: clamp(16px, 1.7vw, 19px); }
 .pcard--rug .pcard-body .btn { min-height: 34px; font-size: 12px; }
 /* كروت الألوان في المفروشات وأواني الطهي: نفس شكل كروت السجاد المشدودة (من غير تغيير نسبة الصورة) */
-.pcard--gal .pgal { border-radius: 10px; }
-.pcard--gal .pgal-slide img { border-radius: 10px; }
+.pcard--gal .pgal { border-radius: 16px; }
+.pcard--gal .pgal-slide img { border-radius: 16px; }
 .pcard--gal .pgal-dots { margin-top: 6px; gap: 4px; }
 .pcard--gal .pgal-dot { width: 5px; height: 5px; }
 .pcard--gal .pcard-body { gap: 5px; padding: 8px 9px 10px; }
@@ -1827,7 +1827,7 @@ html { scroll-padding-top: 62px; }
 }
 /* عدّاد التصاميم بدل النقط في كروت الحافظات */
 .pgal-count { display: block; width: max-content; margin: 7px auto 0; padding: 2px 10px; border: 1px solid rgba(195, 161, 99, 0.34); border-radius: 999px; background: var(--surface); direction: ltr; unicode-bidi: bidi-override; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: var(--muted); }
-.pcard--hafzat .pgal { border-radius: 10px; }
+.pcard--hafzat .pgal { border-radius: 16px; }
 /* GAL-END */
 
 /* QSTEP-START — عدّاد الكمية جنب «أضف إلى السلة» */
@@ -1835,7 +1835,7 @@ html { scroll-padding-top: 62px; }
 .qstep[hidden] { display: none !important; }
 .btn--add[hidden] { display: none !important; }
 .qstep-b {
-    flex: 0 0 auto; width: 34px; height: 34px; padding: 0; border-radius: 9px;
+    flex: 0 0 auto; width: 34px; height: 34px; padding: 0; border-radius: 12px;
     border: 1px solid rgba(195, 161, 99, 0.5); background: var(--surface); color: var(--ink);
     font-size: 18px; line-height: 1; font-weight: 600;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
@@ -1847,7 +1847,7 @@ html { scroll-padding-top: 62px; }
     color: var(--ink); font-variant-numeric: tabular-nums;
 }
 .qstep-ok {
-    flex: 0 0 auto; min-width: 46px; height: 34px; padding: 0 12px; border: 0; border-radius: 9px;
+    flex: 0 0 auto; min-width: 46px; height: 34px; padding: 0 12px; border: 0; border-radius: 12px;
     background: var(--gold); color: var(--on-gold); font-size: 16px; font-weight: 700;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
     -webkit-appearance: none; appearance: none;
@@ -2049,7 +2049,7 @@ html { scroll-padding-top: 62px; }
 .doc h2 { font-size: 17.5px; margin: 24px 0 8px; }
 .doc p, .doc li { font-size: 14.5px; line-height: 1.95; color: var(--ink-2); }
 .doc ul { padding-inline-start: 20px; margin: 6px 0; }
-.doc .doc-card { background: var(--surface); border: 1px solid rgba(36,29,23,.1); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+.doc .doc-card { background: var(--surface); border: 1px solid rgba(36,29,23,.1); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
 .doc .doc-tel { font-family: var(--font-display); font-size: 24px; direction: ltr; display: inline-block; color: var(--foot-tel); text-decoration: none; }
 .doc .doc-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; }
 .doc .doc-actions .btn { font-size: 14px; }
@@ -2152,17 +2152,19 @@ html[data-theme="dark"] .hbtn:active { background: rgba(242, 233, 219, 0.14); }
     margin-top: 12px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 0 14px;
+    border-radius: 16px;          /* الزاوية الخارجية */
+    padding: 4px;                 /* المسافة بين الخارجي والداخلي */
 }
 .pdp-acc-head {
     width: 100%;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 13px 0;
-    background: none;
+    padding: 9px 10px;
+    border-radius: 12px;          /* الداخلية = 16 − 4 */
+    background: rgba(195, 161, 99, 0.07);
     border: 0;
+    transition: background-color .15s ease;
     font-family: var(--font-display);
     font-size: 15px;
     font-weight: 700;
@@ -2180,9 +2182,13 @@ html[data-theme="dark"] .hbtn:active { background: rgba(242, 233, 219, 0.14); }
     transition: transform 0.28s ease;
 }
 .pdp-acc.is-open .pdp-acc-head .chev { transform: rotate(180deg); }
+.pdp-acc-head:hover { background: rgba(195, 161, 99, 0.14); }
+.pdp-acc-head:active { background: rgba(195, 161, 99, 0.2); }
+.pdp-acc-head:focus-visible { outline: 2px solid var(--gold, #c3a163); outline-offset: -2px; }
 .pdp-acc-panel {
     overflow: hidden;
     height: 0;
+    padding: 0 10px;
     transition: height 0.28s ease;
 }
 .pdp-acc-panel ul { margin: 0 0 14px; padding-inline-start: 18px; display: grid; gap: 7px; }
@@ -2231,3 +2237,133 @@ html.theme-anim body * {
     html.theme-anim body *::after { transition: none !important; }
 }
 /* THEME-ANIM-END */
+
+/* ══ FAST-UX-START — الموقع يبان أسرع: مستطيل تحميل، رد فوري، شريط خطوات ══
+   ١) الصورة بتاخد مكانها بخلفية رمادية بتلمع لحد ما تنزل، وبعدها بتظهر بلطف.
+   ٢) زرار «أضف إلى السلة» بيرد في نفس اللحظة (حالة الزرار + عدّاد + توست).
+   ٣) شريط تقدم لخطوات الطلب: بيمشي بسرعة في الأول وبطيء في الآخر. */
+
+/* ١) مستطيل التحميل */
+.pgal-slide { background-color: var(--surface-2); }
+.pgal-slide.is-loading,
+.pcard > img.is-pending,
+.pcard .shot-pair.is-loading {
+    background-image: linear-gradient(100deg,
+        rgba(195, 161, 99, 0) 18%,
+        rgba(255, 255, 255, .72) 46%,
+        rgba(195, 161, 99, 0) 74%);
+    background-size: 260% 100%;
+    background-repeat: no-repeat;
+    animation: fxShimmer 1.3s linear infinite;
+}
+@keyframes fxShimmer {
+    from { background-position: 165% 0; }
+    to   { background-position: -65% 0; }
+}
+.pgal-slide img,
+.pcard > img {
+    transition: opacity .3s ease;
+}
+.pgal-slide img.is-pending,
+.pcard > img.is-pending { opacity: 0; }
+.pgal-slide.is-loaded img.is-pending,
+.pcard > img.is-loaded.is-pending { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+    .pgal-slide.is-loading, .pcard > img.is-pending { animation: none; }
+    .pgal-slide img, .pcard > img { transition: none; }
+}
+html[data-theme="dark"] .pgal-slide.is-loading,
+html:not([data-theme="light"]) .pgal-slide.is-loading {
+    background-image: linear-gradient(100deg,
+        rgba(255, 255, 255, 0) 18%,
+        rgba(255, 255, 255, .09) 46%,
+        rgba(255, 255, 255, 0) 74%);
+}
+
+/* ٢) رد فوري: مفيش تأخير دوسة على الموبايل، وحالة واضحة في نفس اللحظة */
+.btn, .hbtn, .qstep-b, .qstep-ok, .ci-b, .ci-x, .cart-tab, .ship-send {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+.btn { transition: background-color .14s ease, transform .09s ease, box-shadow .14s ease; }
+.btn:active { transform: scale(.985); }
+.btn--add:active { transform: scale(.97); background: #b5924f; color: #fff; }
+.btn--add.is-added { animation: fxPop .3s cubic-bezier(.2, .9, .25, 1); }
+@keyframes fxPop {
+    0% { transform: scale(1); }
+    42% { transform: scale(1.035); }
+    100% { transform: scale(1); }
+}
+.qstep-ok:active { transform: scale(.94); }
+
+
+/* ٣) شريط خطوات الطلب */
+.ship-steps { padding: 11px 18px 0; }
+.ship-steps-t {
+    display: flex; justify-content: space-between; gap: 6px;
+    font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 7px;
+}
+.ship-steps-t span { display: inline-flex; align-items: center; gap: 5px; transition: color .2s ease; }
+.ship-steps-t span::before {
+    content: attr(data-n);
+    width: 17px; height: 17px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-variant-numeric: tabular-nums;
+    background: rgba(42, 35, 28, .08); color: var(--muted);
+    transition: background-color .2s ease, color .2s ease;
+}
+.ship-steps-t span.is-on { color: var(--ink); }
+.ship-steps-t span.is-on::before { background: var(--gold); color: #fff; }
+.ship-steps-t span.is-done::before { background: var(--gold-d); color: #fff; }
+.ship-bar {
+    height: 6px; border-radius: 999px;
+    background: rgba(42, 35, 28, .1); overflow: hidden;
+}
+.ship-bar i {
+    display: block; height: 100%; width: 0; border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-d));
+    transition: width .55s cubic-bezier(.12, .86, .16, 1); /* بياخد أغلب المسافة في أول لحظة */
+}
+.ship-step[hidden] { display: none; }
+.ship-back[hidden] { display: none; }
+/* الفوتر مايتضغطش ولا يتقص، والفورم هو اللي بيسكرول */
+.ship-h, .ship-steps, .ship-hint, .ship-foot { flex: 0 0 auto; }
+.ship-body, .ship-confirm { flex: 1 1 auto; min-height: 0; }
+.ship-confirm {
+    flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column; gap: 9px;
+    padding: 12px 18px 14px;
+}
+.ship-confirm[hidden] { display: none; }
+.ship-cf-h { margin: 2px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+.ship-cf-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ship-cf-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 9px; align-items: center; }
+.ship-cf-list img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--surface-2); }
+.ship-cf-list .nm { display: flex; flex-direction: column; line-height: 1.45; font-size: 13px; min-width: 0; }
+.ship-cf-list .nm small { font-size: 11.5px; color: var(--muted); }
+.ship-cf-list b { font-size: 13px; white-space: nowrap; }
+.ship-cf-box {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 3px;
+    font-size: 13px; line-height: 1.75;
+}
+.ship-cf-box p { margin: 0; }
+.ship-cf-box .k { color: var(--muted); font-size: 11.5px; }
+/* صفحة المنتج: مساحة الصورة محفوظة وهي لسه بتتحمّل (عشان الصفحة ما تنطّش) */
+.pdp .pgal-slide.is-loading { min-height: 240px; }
+@media (min-width: 760px) { .pdp .pgal-slide.is-loading { min-height: 380px; } }
+.ship-sending {
+    flex: 1 1 auto; min-height: 132px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 24px 18px; text-align: center;
+}
+.ship-sending-t { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); max-width: 260px; }
+.fx-spin {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 3px solid rgba(195, 161, 99, .28);
+    border-top-color: var(--gold-d);
+    animation: fxSpin .7s linear infinite;
+}
+@keyframes fxSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .fx-spin { animation-duration: 2s; } }
+/* FAST-UX-END */

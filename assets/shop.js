@@ -45,6 +45,12 @@
             shipHead: 'بيانات التوصيل', msgName: 'الاسم', msgPhone: 'الهاتف', msgAddress: 'العنوان', msgNotes: 'ملاحظات',
             orders: 'طلباتي', ordersEmpty: 'لا توجد طلبات سابقة', orderNo: 'طلب',
             browse: 'تصفّح المنتجات',
+            step1: 'بيانات التوصيل', step2: 'تأكيد', step3: 'إرسال',
+            next: 'التالي: تأكيد الطلب', edit: 'تعديل البيانات', sending: 'بيتم الإرسال…',
+            confirmHint: 'راجع طلبك وبياناتك، وبعدها الطلب يروح لنا على واتساب.',
+            itemsHead: 'المنتجات',
+            addedToast: 'تمت الإضافة للسلة', viewCart: 'عرض السلة',
+            sendingHint: 'بنجهّز الطلب، وهنفتح واتساب عليه دلوقتي…',
             consent: 'بإرسال الطلب، أنت موافق إننا نستخدم اسمك ورقمك وعنوانك لتوصيل الطلب.',
             consentLink: 'سياسة الخصوصية', errConsent: 'لازم توافق على سياسة الخصوصية الأول'
         },
@@ -69,6 +75,12 @@
             shipHead: 'Delivery details', msgName: 'Name', msgPhone: 'Phone', msgAddress: 'Address', msgNotes: 'Notes',
             orders: 'My orders', ordersEmpty: 'No past orders yet', orderNo: 'Order',
             browse: 'Browse products',
+            step1: 'Delivery', step2: 'Confirm', step3: 'Send',
+            next: 'Next: confirm order', edit: 'Edit details', sending: 'Sending…',
+            confirmHint: 'Check your order and details, then it goes to us on WhatsApp.',
+            itemsHead: 'Items',
+            addedToast: 'Added to cart', viewCart: 'View cart',
+            sendingHint: 'Preparing your order and opening WhatsApp…',
             consent: 'By sending the order you agree that we use your name, phone and address to deliver it.',
             consentLink: 'Privacy policy', errConsent: 'Please agree to the privacy policy first'
         }
@@ -89,6 +101,36 @@
     }
     var ICON_CART = '<path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V5.6A3 3 0 0 1 12 3a3 3 0 0 1 3 2.6V7"/>';
     var ICON_SEARCH = '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>';
+
+    /* ---------- مستطيل التحميل: مكان الصورة فاضي بلون رمادي بيلف، وبعدين الصورة تظهر ---------- */
+    var fxIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (rows) {
+        rows.forEach(function (r) {
+            if (r.target.classList.contains('is-loaded')) { return; }
+            r.target.classList.toggle('is-loading', r.isIntersecting);
+        });
+    }, { rootMargin: '250px' }) : null;
+
+    function fxMedia() {
+        var imgs = doc.querySelectorAll('.pgal-slide img, .pcard > img');
+        [].slice.call(imgs).forEach(function (im) {
+            if (im.getAttribute('data-fx') === '1') { return; }
+            im.setAttribute('data-fx', '1');
+            var box = im.parentNode && im.parentNode.classList && im.parentNode.classList.contains('pgal-slide') ? im.parentNode : im;
+            function done() {
+                im.classList.remove('is-pending');
+                box.classList.remove('is-loading');
+                box.classList.add('is-loaded');
+                if (fxIO) { fxIO.unobserve(box); }
+            }
+            if (im.complete && im.naturalWidth) { done(); return; }
+            im.classList.add('is-pending');
+            /* اللمعة بتشتغل على اللي في الشاشة بس — مش ٤٠٠ صورة مرة واحدة */
+            if (fxIO) { fxIO.observe(box); } else { box.classList.add('is-loading'); }
+            im.addEventListener('load', done);
+            im.addEventListener('error', done);
+        });
+    }
+    fxMedia();
 
     /* ---------- التخزين ---------- */
     var items = [];
@@ -230,6 +272,7 @@
             void cartBtn.offsetWidth;
             cartBtn.classList.add('bump');
         }
+
     }
 
     /* ---------- عدّاد الكمية جوه زرار «أضف إلى السلة» ---------- */
@@ -273,7 +316,7 @@
                 addItem(c, null, q);
                 btn.classList.add('is-added');
                 btn.setAttribute('data-cart', '1');
-                btn.textContent = S.added + ' · ' + S.cart;
+                btn.textContent = S.added;
                 window.clearTimeout(btn._t);
                 btn._t = window.setTimeout(function () {
                     btn.classList.remove('is-added');
@@ -621,8 +664,16 @@
     ship.innerHTML =
         '<div class="ship-h"><h2 class="ship-t">' + S.shipTitle + '</h2>' +
         '<button class="cart-x ship-x" type="button" aria-label="' + S.close + '">×</button></div>' +
+        '<div class="ship-steps">' +
+        '<div class="ship-steps-t">' +
+        '<span data-step="1" data-n="1">' + S.step1 + '</span>' +
+        '<span data-step="2" data-n="2">' + S.step2 + '</span>' +
+        '<span data-step="3" data-n="3">' + S.step3 + '</span>' +
+        '</div>' +
+        '<div class="ship-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>' +
+        '</div>' +
         '<p class="ship-hint">' + S.shipHint + '</p>' +
-        '<div class="ship-body">' +
+        '<div class="ship-body ship-step" data-step-body="1">' +
         '<label class="ship-f"><span class="ship-l">' + S.name + '</span>' +
         '<input class="ship-in" name="ship-name" type="text" autocomplete="name" placeholder="' + S.namePh + '">' +
         '<span class="ship-err" data-err="name"></span></label>' +
@@ -648,6 +699,10 @@
         '<span>' + S.consent + ' <a href="' + privacyHref() + '" target="_blank" rel="noopener">' + S.consentLink + '</a></span></label>' +
         '<span class="ship-err" data-err="consent"></span>' +
         '</div>' +
+        '<div class="ship-confirm ship-step" data-step-body="2" hidden></div>' +
+        '<div class="ship-sending ship-step" data-step-body="3" hidden>' +
+        '<span class="fx-spin" aria-hidden="true"></span>' +
+        '<p class="ship-sending-t">' + S.sendingHint + '</p></div>' +
         '<div class="ship-foot">' +
         '<p class="ship-total">' + S.total + ': <b>' + total() + ' ' + S.cur + '</b></p>' +
         '<button class="btn ship-send" type="button">' + S.send + '</button>' +
@@ -663,6 +718,74 @@
     var fAddr = ship.querySelector('[name="ship-address"]');
     var fNotes = ship.querySelector('[name="ship-notes"]');
     var errBoxes = ship.querySelectorAll('.ship-err');
+    var stepEls = [].slice.call(ship.querySelectorAll('[data-step-body]'));
+    var stepTabs = [].slice.call(ship.querySelectorAll('.ship-steps-t span'));
+    var barEl = ship.querySelector('.ship-bar');
+    var barFill = ship.querySelector('.ship-bar i');
+    var hintEl = ship.querySelector('.ship-hint');
+    var confirmEl = ship.querySelector('.ship-confirm');
+    var sendBtn = ship.querySelector('.ship-send');
+    var backBtn = ship.querySelector('.ship-back');
+    var curStep = 1;
+    var shipData = null;
+
+    /* ---------- شريط الخطوات: بيانات التوصيل ← تأكيد ← إرسال ---------- */
+    function setStep(n) {
+        curStep = n;
+        stepEls.forEach(function (b) {
+            b.hidden = (parseInt(b.getAttribute('data-step-body'), 10) !== n);
+        });
+        stepTabs.forEach(function (t) {
+            var k = parseInt(t.getAttribute('data-step'), 10);
+            t.classList.toggle('is-on', k === n);
+            t.classList.toggle('is-done', k < n);
+        });
+        var pct = n === 1 ? 34 : (n === 2 ? 67 : 100);
+        barFill.style.width = pct + '%';
+        barEl.setAttribute('aria-valuenow', pct);
+        sendBtn.textContent = n === 2 ? S.send : S.next;
+        sendBtn.disabled = n === 3;
+        backBtn.textContent = n === 2 ? S.edit : S.back;
+        backBtn.hidden = (n === 1 || n === 3);
+        hintEl.textContent = n === 2 ? S.confirmHint : S.shipHint;
+        hintEl.hidden = (n === 3);
+    }
+
+    function renderConfirm(d) {
+        confirmEl.innerHTML = '';
+        confirmEl.appendChild(el('p', 'ship-cf-h', S.itemsHead));
+        var ul = el('ul', 'ship-cf-list');
+        items.forEach(function (it) {
+            var li = el('li');
+            var im = doc.createElement('img');
+            if (it.img) { im.src = it.img; }
+            im.alt = ''; im.width = 44; im.height = 44;
+            var nm = el('span', 'nm');
+            nm.appendChild(el('span', '', it.name));
+            if (it.variant) { nm.appendChild(el('small', '', it.variant)); }
+            nm.appendChild(el('small', '', S.qty + ': ' + it.qty));
+            li.appendChild(im);
+            li.appendChild(nm);
+            li.appendChild(el('b', '', (it.price * it.qty) + ' ' + S.cur));
+            ul.appendChild(li);
+        });
+        confirmEl.appendChild(ul);
+        confirmEl.appendChild(el('p', 'ship-cf-h', S.shipHead));
+        var box = el('div', 'ship-cf-box');
+        [[S.msgName, d.name], [S.msgPhone, d.phone], [S.msgAddress, d.address]].forEach(function (r) {
+            var p = el('p');
+            p.appendChild(el('span', 'k', r[0] + ': '));
+            p.appendChild(doc.createTextNode(r[1] || ''));
+            box.appendChild(p);
+        });
+        if (d.notes) {
+            var pn = el('p');
+            pn.appendChild(el('span', 'k', S.msgNotes + ': '));
+            pn.appendChild(doc.createTextNode(d.notes));
+            box.appendChild(pn);
+        }
+        confirmEl.appendChild(box);
+    }
 
     /* المدينة بتتبني من المحافظة، وأول ما المحافظة تتغير المدينة بتترجع من الأول */
     function fillCities() {
@@ -735,25 +858,35 @@
     function openShip() {
         closeCart();
         clearErrs();
+        shipData = null;
         ship.querySelector('.ship-total').innerHTML = S.total + ': <b>' + total() + ' ' + S.cur + '</b>';
+        setStep(1);
+        barFill.style.width = '0%';            /* الشريط بيبدأ من الصفر وبيمشي بسرعة في أول لحظة */
         shipOv.hidden = false;
         ship.classList.add('is-open');
         doc.body.classList.add('no-scroll');
-        window.setTimeout(function () { fName.focus({ preventScroll: true }); }, 60);
+        window.setTimeout(function () {
+            var pct = 34;
+            barFill.style.width = pct + '%';
+            barEl.setAttribute('aria-valuenow', pct);
+            fName.focus({ preventScroll: true });
+        }, 40);
     }
     function closeShip() {
         shipOv.hidden = true;
         ship.classList.remove('is-open');
         doc.body.classList.remove('no-scroll');
+        if (curStep !== 1) { setStep(1); }
     }
 
-    function sendOrder() {
+    /* التحقق من البيانات: بيرجع البيانات لو تمام، ولو فيه غلط بيرجع null وبيورّي الرسالة */
+    function collectShip() {
         clearErrs();
         var okBox = ship.querySelector('[name="ship-consent"]');
         if (okBox && !okBox.checked) {
             setErr('consent', S.errConsent);
             okBox.focus({ preventScroll: false });
-            return;
+            return null;
         }
         var gov = fGov.value;
         var city = fCity.value;
@@ -781,13 +914,18 @@
         if (!details) { setErr('address', S.errAddress); bad = bad || fAddr; }
         if (bad) {
             bad.focus({ preventScroll: false });
-            return;
+            return null;
         }
+        return d;
+    }
+
+    function doSend(d) {
+        setStep(3);
+        sendBtn.textContent = S.sending;
         var href = WA + '?text=' + encodeURIComponent(message(d));
         goEl.setAttribute('href', href);
 
         /* تسجيل الطلب في الجدول — لو فشل ما بنقولّش للعميل إن الطلب فشل، وواتساب بيفضل شغّال */
-        var btn = ship.querySelector('.ship-send');
         var moved = false;
         function go() {
             if (moved) { return; }
@@ -802,10 +940,10 @@
             window.location.href = href;
         }
         function settled() {
-            btn.disabled = false;
+            sendBtn.disabled = false;
             go();
         }
-        btn.disabled = true;
+        sendBtn.disabled = true;
         var timer = window.setTimeout(settled, 1500);
         try {
             fetch(ORDER_URL, {
@@ -836,8 +974,22 @@
         }
     }
 
-    ship.querySelector('.ship-send').addEventListener('click', sendOrder);
-    ship.querySelector('.ship-back').addEventListener('click', closeShip);
+    /* الزرار الكبير: في الخطوة الأولى بيراجع البيانات ويفتح التأكيد، وفي التانية بيبعت */
+    function onPrimary() {
+        if (curStep === 2) { doSend(shipData); return; }
+        if (curStep === 3) { return; }
+        var d = collectShip();
+        if (!d) { return; }
+        shipData = d;
+        renderConfirm(d);
+        setStep(2);
+        if (confirmEl.scrollTop) { confirmEl.scrollTop = 0; }
+    }
+
+    sendBtn.addEventListener('click', onPrimary);
+    backBtn.addEventListener('click', function () {
+        if (curStep === 2) { setStep(1); } else { closeShip(); }
+    });
     ship.querySelector('.ship-x').addEventListener('click', closeShip);
     shipOv.addEventListener('click', closeShip);
     doc.addEventListener('keydown', function (e) {
