@@ -1117,6 +1117,8 @@ body.no-scroll { overflow: hidden; }
     font-size: 18px; line-height: 1; cursor: pointer;
 }
 .cart-empty { margin: 26px 0; text-align: center; color: var(--muted); font-size: 14px; }
+.cart-empty-btn { display: flex; width: max-content; margin: 0 auto 26px; }
+.cart-empty-btn[hidden] { display: none; }
 .cart-foot { padding: 12px 18px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .cart-total { margin: 0 0 10px; font-size: 14.5px; }
 .cart-total b { font-family: var(--font-display); font-size: 19px; color: var(--gold-d); }
@@ -1917,9 +1919,9 @@ html { scroll-padding-top: 62px; }
     color: var(--ink);
     text-decoration: none;
     padding: 4px 2px;
-    border-bottom: 1px solid transparent;
+    border-bottom: 1px solid rgba(42, 35, 28, 0.25);
 }
-.foot-nav a:hover { border-bottom-color: var(--gold); }
+.foot-nav a:hover { border-bottom-color: var(--gold); color: var(--gold-d, #8a6f2f); }
 /* FOOT-NAV-END */
 
 /* POP-NOTE: محذوف */
