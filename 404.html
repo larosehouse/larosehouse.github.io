@@ -51,13 +51,13 @@ html[dir="ltr"] .nf-l { display: block; }
 <script>
 (function () {
   var p = location.pathname;
-  var base = p.indexOf('/larose-preview/') === 0 ? '/larose-preview/' : '/';
+  var base = p.indexOf('/') === 0 ? '/' : '/';
   var rest = p.slice(base.length);
   var en = rest === 'en' || rest.indexOf('en/') === 0;
   if (en) { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; document.title = 'Page not found | Larose'; }
   [].slice.call(document.querySelectorAll('a[href^="/"]')).forEach(function (a) {
     var h = a.getAttribute('href');
-    if (h.indexOf('/larose-preview/') === 0 || base === '/') { return; }
+    if (h.indexOf('/') === 0 || base === '/') { return; }
     a.setAttribute('href', base.replace(/\/$/, '') + h);
   });
 })();
