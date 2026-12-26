@@ -48,3 +48,27 @@
     #products .sec-head h2 { font-size: 24px; line-height: 1.15; }
     #products .sec-head .sec-sub { font-size: 13px; line-height: 1.4; }
 }
+
+/* STICKY-SPY — شريط الأقسام ثابت تحت الهيدر، والقسم اللي انت واقف عنده بيتلوّن لوحده */
+.cat-index {
+    position: sticky;
+    z-index: 45;
+    background: var(--cream, #faf5ef);
+    padding-block: 4px;
+    margin-block: 0 8px;
+    transition: box-shadow .2s ease;
+}
+.cat-index.is-stuck { box-shadow: 0 10px 14px -12px rgba(42, 35, 28, .55); }
+@media (max-width: 559px) {
+    .cat-index { margin: 0 -16px 8px; padding: 5px 16px 5px; }
+}
+
+/* تنقّل ناعم: التلوين بيتدرّج، والشريط بيتزحلق بنعومة على القسم النشط */
+.cat-index a {
+    transition: background-color .28s ease, color .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.cat-index { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+    .cat-index a { transition: none; }
+    .cat-index { scroll-behavior: auto; }
+}
