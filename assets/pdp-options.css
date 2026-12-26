@@ -20,7 +20,7 @@
     padding: 0;
     border: 1px solid rgba(195, 161, 99, .45);
     border-radius: 10px;
-    background: #f6f3ee;
+    background: var(--surface-2);
     overflow: hidden;
     cursor: pointer;
     display: block;
@@ -40,7 +40,7 @@
     max-width: 640px;
     margin: 26px 0 0;
     padding: 22px 20px 20px;
-    background: #fffdf9;
+    background: var(--surface);
     border: 1px solid var(--line, #ece3d6);
     border-radius: 18px;
 }
@@ -71,15 +71,15 @@
     align-items: center;
     gap: 8px;
 }
-.pdp-uses-title { flex: 0 0 100%; font-size: 13px; font-weight: 700; color: #8a7a63; margin: 0 0 2px; }
+.pdp-uses-title { flex: 0 0 100%; font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 2px; }
 .pdp-tag {
     display: inline-flex;
     align-items: center;
     padding: 6px 12px;
     border-radius: 999px;
     border: 1px solid rgba(195, 161, 99, 0.45);
-    background: #f9f3e9;
-    color: #6b5a43;
+    background: var(--accent-soft);
+    color: var(--muted);
     font-size: 12.5px;
     line-height: 1.5;
 }
@@ -104,10 +104,10 @@
         flex: 0 0 auto;
         border: 1px solid rgba(195, 161, 99, .5);
         border-radius: 50%;
-        background: #fffdf9;
-        color: #6b5f4d;
+        background: var(--surface);
+        color: var(--muted);
         cursor: pointer;
         -webkit-appearance: none; appearance: none;
     }
-    .pdp-opts-nav:hover { background: #f9f3e9; border-color: rgba(195, 161, 99, .85); }
+    .pdp-opts-nav:hover { background: var(--accent-soft); border-color: rgba(195, 161, 99, .85); }
 }
