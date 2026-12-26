@@ -157,3 +157,51 @@
     var menuBtn = document.querySelector('.hbtn--menu');
     if (menuBtn && menuBtn.parentNode) { menuBtn.parentNode.insertBefore(btn, menuBtn); } else { host.appendChild(btn); }
 })();
+
+/* COOK-PNG-START — صور أواني الطهي بقت شفافة (PNG) بدل خلفية بيضا (JPG) */
+(function () {
+  var names = ['aseel-black','aseel-blue','aseel-burgundy','aseel-mauve','aseel-olive',
+    'photo-hook','photo-labana','rose-black','rose-blue','rose-burgundy','rose-mauve','rose-olive',
+    'sawani-darkgreen','sawani-mauve','sawani-navy','sawani-olive',
+    'tala-black','tala-blue','tala-burgundy','tala-mauve','tala-olive',
+    'w-pan-black','w-pan-olive','w-pan-purple',
+    'w-set-black','w-set-blue','w-set-burgundy','w-set-mauve'];
+  var map = {};
+  names.forEach(function (n) { map[n] = true; });
+
+  function swap(img) {
+    if (!img || img.getAttribute('data-cook-png')) { return; }
+    var src = img.getAttribute('src') || '';
+    var ds = img.getAttribute('data-src') || '';
+    var use = src || ds;
+    var m = use.match(/\/img\/cook\/([a-z0-9-]+)\.jpg(\?.*)?$/);
+    if (!m || !map[m[1]]) { return; }
+    var png = use.replace(/\.jpg(\?.*)?$/, '.png');
+    img.setAttribute('data-cook-png', '1');
+    var fallback = use;
+    img.addEventListener('error', function () {
+      img.removeAttribute('data-cook-png');
+      if (img.getAttribute('src') !== fallback) { img.setAttribute('src', fallback); }
+    }, { once: true });
+    if (img.getAttribute('src')) { img.setAttribute('src', png); }
+    if (ds) { img.setAttribute('data-src', ds.replace(/\.jpg(\?.*)?$/, '.png')); }
+  }
+
+  function run() {
+    [].slice.call(document.querySelectorAll('img')).forEach(swap);
+  }
+  run();
+  if (window.MutationObserver) {
+    new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
+  }
+})();
+/* COOK-CARD-CSS — صورة المنتج تبان كاملة جوّه الكارت، مش مقصوصة */
+(function () {
+ var st = document.createElement('style');
+ st.id = 'cook-card-css';
+ st.textContent =
+  '.pcard--cook .pgal-slide img{object-fit:contain !important;background:transparent !important;padding:9px;box-sizing:border-box;}' +
+  '.pcard--cook .pgal-slide{background:transparent !important;}';
+ (document.head || document.documentElement).appendChild(st);
+})();
+/* COOK-PNG-END */
