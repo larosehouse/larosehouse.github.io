@@ -1848,7 +1848,7 @@ html { scroll-padding-top: 62px; }
 }
 .qstep-ok {
     flex: 0 0 auto; min-width: 46px; height: 34px; padding: 0 12px; border: 0; border-radius: 12px;
-    background: var(--gold); color: var(--on-gold); font-size: 16px; font-weight: 700;
+    background: var(--gold); color: #171310; font-size: 16px; font-weight: 700;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
     -webkit-appearance: none; appearance: none;
 }
@@ -2287,7 +2287,7 @@ html:not([data-theme="light"]) .pgal-slide.is-loading {
 }
 .btn { transition: background-color .14s ease, transform .09s ease, box-shadow .14s ease; }
 .btn:active { transform: scale(.985); }
-.btn--add:active { transform: scale(.97); background: #b5924f; color: #fff; }
+.btn--add:active { transform: scale(.97); background: #b5924f; color: #171310; }
 .btn--add.is-added { animation: fxPop .3s cubic-bezier(.2, .9, .25, 1); }
 @keyframes fxPop {
     0% { transform: scale(1); }
@@ -2313,7 +2313,7 @@ html:not([data-theme="light"]) .pgal-slide.is-loading {
     transition: background-color .2s ease, color .2s ease;
 }
 .ship-steps-t span.is-on { color: var(--ink); }
-.ship-steps-t span.is-on::before { background: var(--gold); color: #fff; }
+.ship-steps-t span.is-on::before { background: var(--gold); color: #171310; }
 .ship-steps-t span.is-done::before { background: var(--gold-d); color: #fff; }
 .ship-bar {
     height: 6px; border-radius: 999px;
