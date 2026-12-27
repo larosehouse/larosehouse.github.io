@@ -44,6 +44,11 @@
             errPhoneBoth: 'لازم يبدأ بـ 01 ويكون ١١ رقم',
             shipHead: 'بيانات التوصيل', msgName: 'الاسم', msgPhone: 'الهاتف', msgAddress: 'العنوان', msgNotes: 'ملاحظات',
             orders: 'طلباتي', ordersEmpty: 'لا توجد طلبات سابقة', orderNo: 'طلب',
+            orderNoLabel: 'رقم الأوردر', okTitle: 'تم تسجيل طلبك ✓',
+            okHint: 'احتفظ برقم الأوردر، وهنكلمك على واتساب.',
+            okBtn: 'ابعت الطلب على واتساب',
+            errFast: 'استنى لحظة وحاول تاني.',
+            errDup: 'وصلنا طلبك خلاص، مش محتاج تبعته تاني.',
             browse: 'تصفّح المنتجات',
             step1: 'بيانات التوصيل', step2: 'تأكيد', step3: 'إرسال',
             next: 'التالي: تأكيد الطلب', edit: 'تعديل البيانات', sending: 'بيتم الإرسال…',
@@ -74,6 +79,11 @@
             errPhoneBoth: 'It has to start with 01 and be 11 digits',
             shipHead: 'Delivery details', msgName: 'Name', msgPhone: 'Phone', msgAddress: 'Address', msgNotes: 'Notes',
             orders: 'My orders', ordersEmpty: 'No past orders yet', orderNo: 'Order',
+            orderNoLabel: 'Order number', okTitle: 'Order received ✓',
+            okHint: 'Keep your order number. We will contact you on WhatsApp.',
+            okBtn: 'Send the order on WhatsApp',
+            errFast: 'Please wait a moment and try again.',
+            errDup: 'We already received your order, no need to send it again.',
             browse: 'Browse products',
             step1: 'Delivery', step2: 'Confirm', step3: 'Send',
             next: 'Next: confirm order', edit: 'Edit details', sending: 'Sending…',
@@ -150,6 +160,7 @@
         items.forEach(function (i) { n += i.qty; });
         return n;
     }
+    /* أقسام الموقع */
     function total() {
         var t = 0;
         items.forEach(function (i) { t += i.price * i.qty; });
@@ -450,12 +461,13 @@
     function saveOrders(a) {
         try { localStorage.setItem(OKEY, JSON.stringify(a.slice(0, OMAX))); } catch (err) {}
     }
-    function saveOrder() {
+    function saveOrder(no, tt) {
         if (!items.length) { return; }
         var a = loadOrders();
         a.unshift({
             t: Date.now(),
-            total: total(),
+            no: no || '',
+            total: tt ? tt.total : total(),
             items: items.map(function (it) {
                 return { name: it.name, variant: it.variant, qty: it.qty, price: it.price };
             })
@@ -477,6 +489,7 @@
         a.forEach(function (o) {
             var li = el('li', 'ord');
             li.appendChild(el('p', 'ord-d', stamp(o.t)));
+            if (o.no) { li.appendChild(el('p', 'ord-no', S.orderNoLabel + ': ' + o.no)); }
             var ul = el('ul', 'ord-i');
             (o.items || []).forEach(function (it) {
                 var row = el('li', '');
@@ -594,8 +607,10 @@
         return { name: (m && m.n) || it.name, color: arWord(m, 'c', colour), size: bits.join('، ') };
     }
 
-    function message(ship) {
-        var lines = [S.order];
+    function message(ship, orderNo) {
+        var lines = [];
+        if (orderNo) { lines.push(S.orderNoLabel + ': ' + orderNo); }
+        lines.push(S.order);
         items.forEach(function (it, i) {
             lines.push('');
             lines.push((i + 1) + ') ' + (it.variant ? it.name + ' — ' + it.variant : it.name));
@@ -673,6 +688,9 @@
         '<div class="ship-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>' +
         '</div>' +
         '<p class="ship-hint">' + S.shipHint + '</p>' +
+        '<p class="ship-warn" hidden></p>' +
+        '<label class="ship-hp" aria-hidden="true"><span>Company</span>' +
+        '<input class="ship-in" name="ship-hp" type="text" tabindex="-1" autocomplete="off"></label>' +
         '<div class="ship-body ship-step" data-step-body="1">' +
         '<label class="ship-f"><span class="ship-l">' + S.name + '</span>' +
         '<input class="ship-in" name="ship-name" type="text" autocomplete="name" placeholder="' + S.namePh + '">' +
@@ -723,6 +741,9 @@
     var barEl = ship.querySelector('.ship-bar');
     var barFill = ship.querySelector('.ship-bar i');
     var hintEl = ship.querySelector('.ship-hint');
+    var warnEl = ship.querySelector('.ship-warn');
+    var footBox = ship.querySelector('.ship-foot');
+    var hpEl = ship.querySelector('[name="ship-hp"]');
     var confirmEl = ship.querySelector('.ship-confirm');
     var sendBtn = ship.querySelector('.ship-send');
     var backBtn = ship.querySelector('.ship-back');
@@ -858,6 +879,10 @@
     function openShip() {
         closeCart();
         clearErrs();
+        shipOpenedAt = Date.now();
+        if (warnEl) { warnEl.hidden = true; warnEl.textContent = ''; }
+        if (hpEl) { hpEl.value = ''; }
+        if (footBox) { footBox.style.display = ''; }
         shipData = null;
         ship.querySelector('.ship-total').innerHTML = S.total + ': <b>' + total() + ' ' + S.cur + '</b>';
         setStep(1);
@@ -919,10 +944,70 @@
         return d;
     }
 
+    /* ---------- حماية من الأوردرات الوهمية ---------- */
+    var shipOpenedAt = 0;
+    var LASTKEY = 'larose_last_send_v1';
+    var HP_MIN_MS = 3000;              /* أقل من ٣ ثواني في الفورم = بوت */
+    var DUP_MS = 10 * 60 * 1000;       /* نفس الرقم خلال ١٠ دقايق = بنتجاهله */
+
+    function lastSend() {
+        try { return JSON.parse(localStorage.getItem(LASTKEY) || 'null'); } catch (e) { return null; }
+    }
+    function markSent(phone) {
+        try { localStorage.setItem(LASTKEY, JSON.stringify({ p: phone, t: Date.now() })); } catch (e) {}
+    }
+    function makeOrderNo() {
+        var d = new Date();
+        return 'LR-' + String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate()) +
+            '-' + String(Math.floor(1000 + Math.random() * 9000));
+    }
+    function warn(msg) {
+        if (!warnEl) { return; }
+        warnEl.textContent = msg;
+        warnEl.hidden = false;
+    }
+
+    /* شاشة التأكيد بعد ما الطلب يتسجل */
+    function showDone(orderNo, href, tt) {
+        var box = ship.querySelector('.ship-sending');
+        if (box) {
+            box.innerHTML =
+                '<p class="ship-done-h">' + S.okTitle + '</p>' +
+                '<p class="ship-done-no">' + S.orderNoLabel + ': <b>' + orderNo + '</b></p>' +
+                '<p class="ship-done-t">' + S.total + ': <b>' + tt.total + ' ' + S.cur + '</b></p>' +
+                '<p class="ship-done-hint">' + S.okHint + '</p>' +
+                '<a class="btn ship-done-go" href="' + href + '" target="_blank" rel="noopener">' + S.okBtn + '</a>';
+        }
+        if (warnEl) { warnEl.hidden = true; warnEl.textContent = ''; }
+        setStep(3);
+        if (footBox) { footBox.style.display = 'none'; }
+    }
+
     function doSend(d) {
+        /* ١) فخ البوتات: خانة مخفية، لو اتملت يبقى ده بوت — بنسكت خالص */
+        if (hpEl && String(hpEl.value).trim()) { return; }
+
+        /* ٢) الفورم اتملى في أقل من ٣ ثواني */
+        if (Date.now() - shipOpenedAt < HP_MIN_MS) {
+            warn(S.errFast);
+            setStep(1);
+            return;
+        }
+
+        /* ٣) نفس رقم الموبايل بعت تاني في أقل من ١٠ دقايق */
+        var ph = digits(d.phone);
+        var last = lastSend();
+        if (last && last.p === ph && (Date.now() - last.t) < DUP_MS) {
+            warn(S.errDup);
+            setStep(1);
+            return;
+        }
+
         setStep(3);
         sendBtn.textContent = S.sending;
-        var href = WA + '?text=' + encodeURIComponent(message(d));
+        var tt = { total: total() };
+        var orderNo = makeOrderNo();
+        var href = WA + '?text=' + encodeURIComponent(message(d, orderNo));
         goEl.setAttribute('href', href);
 
         /* تسجيل الطلب في الجدول — لو فشل ما بنقولّش للعميل إن الطلب فشل، وواتساب بيفضل شغّال */
@@ -930,14 +1015,14 @@
         function go() {
             if (moved) { return; }
             moved = true;
-            /* الطلب اتبعت على واتساب: بيتحفظ في «طلباتي» والسلة بتفضى قبل ما نسيب الصفحة */
-            try { saveOrder(); } catch (err) {}
+            /* الطلب اتبعت: بيتحفظ في «طلباتي» والسلة بتفضى، وبنعرض رقم الأوردر */
+            try { saveOrder(orderNo, tt); } catch (err) {}
             clearShip();
             items = [];
             save();
             try { paintCount(); render(); } catch (err) {}
-            closeShip();
-            window.location.href = href;
+            markSent(ph);
+            showDone(orderNo, href, tt);
         }
         function settled() {
             sendBtn.disabled = false;
@@ -951,8 +1036,9 @@
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                     token: ORDER_TOKEN,
+                    order: orderNo,
                     name: d.name,
-                    phone: digits(d.phone),
+                    phone: ph,
                     address: d.address,
                     notes: d.notes,
                     products: items.map(function (it) {
@@ -960,7 +1046,7 @@
                         return { name: p.name, color: p.color, size: p.size, qty: it.qty, price: it.price };
                     }),
                     qty: count(),
-                    total: total(),
+                    total: tt.total,
                     lang: lang
                 }),
                 keepalive: true,
