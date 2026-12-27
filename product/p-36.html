@@ -142,6 +142,34 @@
                 <span class="wa-tpl" hidden data-wa-msg="حافظات 3D — {design} — مقاس {size} — {price} جنيه"></span>
               </div>
             <p class="sr-only">حافظات 3D — 48 تصميمًا مختلفًا (تصميم ١ إلى تصميم 48) — المقاسات والأسعار: ٢ × ٤ متر 850 جنيه، ٢ × ٣ متر 620 جنيه، ١٦٠ × ٢٢٠ سم 480 جنيه، ١ × ٤ متر 390 جنيه، ١ × ٣ متر 350 جنيه، ١ × ٢ متر 300 جنيه</p></article>
+  <!-- SIZE-CALC-START — «اعرف المقاس المناسب» تحت اختيار المقاس -->
+  <section class="sc sc--pdp" id="size-calc" aria-labelledby="sc-t">
+    <div class="sc-box" data-size-calc data-item="حافظة سجادة 3D" data-img-base="/assets/md/">
+      <div class="sc-head">
+        <h2 class="sc-t" id="sc-t">اعرف المقاس المناسب</h2>
+        <p class="sc-sub">اكتب عرض وطول الأوضة بالمتر، ونقولك مقاس حافظة السجادة 3D اللي يليق بيها.</p>
+      </div>
+      <form class="sc-form" novalidate>
+        <label class="sc-f"><span class="sc-l">عرض الأوضة (متر)</span>
+          <input class="sc-in" type="number" name="w" inputmode="decimal" step="0.1" min="1" max="20" placeholder="مثال: 4" autocomplete="off"></label>
+        <label class="sc-f"><span class="sc-l">طول الأوضة (متر)</span>
+          <input class="sc-in" type="number" name="l" inputmode="decimal" step="0.1" min="1" max="20" placeholder="مثال: 5" autocomplete="off"></label>
+        <button class="btn sc-go" type="submit">اعرف المقاس</button>
+      </form>
+      <p class="sc-err" hidden></p>
+      <div class="sc-out" hidden>
+        <p class="sc-res" aria-live="polite"></p>
+        <p class="sc-note"></p>
+        <p class="sc-buy"><b class="sc-price"></b><a class="btn sc-wa" href="https://wa.me/201144302173" target="_blank" rel="noopener">اطلبها على واتساب</a></p>
+        <div class="sc-designs">
+          <p class="sc-d-t">اختار التصميم <span class="sc-d-hint">اسحب عشان تشوف الباقي</span></p>
+          <div class="sc-strip" role="group" aria-label="تصاميم حافظات 3D"></div>
+          <p class="sc-dsel" hidden></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- SIZE-CALC-END -->
 <section class="pdp-details">
 <h2 class="pdp-h2">التفاصيل</h2>
 <p class="pdp-lead">حافظات 3D من لاروز — حافظات وبديل سجاد وأروال. متوفر بـ٤٨ تصميم.</p>
@@ -169,5 +197,6 @@
 <script src="/assets/catalog.js?v=421" defer></script>
 <script src="/assets/shop.js?v=424" defer></script>
 <script src="/assets/product-scripts.js?v=13" defer></script>
+<script src="/assets/size-calc.js?v=426" defer></script>
 </body>
 </html>
