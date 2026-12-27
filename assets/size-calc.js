@@ -24,8 +24,21 @@
         { w: 100, l: 300, label: '١ × ٣ متر', price: 350 },
         { w: 100, l: 200, label: '١ × ٢ متر', price: 300 }
     ];
+    /* التصاميم: لو الصفحة فيها جاليري منتج بناخده منه (نفس الترتيب والصور)، وإلا بنستخدم قائمة 7D */
+    function designsFromGallery() {
+        var figs = [].slice.call(document.querySelectorAll('.pgal-slide'));
+        var list = [];
+        figs.forEach(function (f) {
+            var im = f.querySelector('img');
+            if (!im) { return; }
+            var src = im.getAttribute('src') || im.getAttribute('data-src') || im.getAttribute('data-full') || '';
+            if (!src) { return; }
+            list.push({ n: f.getAttribute('data-name') || ('تصميم ' + (list.length + 1)), img: src, abs: 1 });
+        });
+        return list.length ? list : null;
+    }
     /* تصاميم حافظات 7D — نفس ترتيب صفحة المنتج p-35 */
-    var DESIGNS = [
+    var DESIGNS_7D = [
         { n: 'تصميم ١', img: 'hafzat__d6.jpg' },
         { n: 'تصميم ٢', img: 'hafzat__d7.jpg' },
         { n: 'تصميم ٣', img: 'hafzat__d8.jpg' },
@@ -81,6 +94,10 @@
         { n: 'تصميم ٥٣', img: 'hafzat__d59.jpg' },
         { n: 'تصميم ٥٤', img: 'hafzat__d60.jpg' }
     ];
+    var DESIGNS = designsFromGallery() || DESIGNS_7D;
+    var ITEM = box.getAttribute('data-item') || 'حافظة سجادة';
+    var PLACE = box.getAttribute('data-place') || 'أوضتك';
+    var PLACE_ADJ = box.getAttribute('data-place-adj') || 'صغيرة';
     var CLEAR = 1.2;   /* أقل مسافة نسيبها: 60 سم من كل ناحية */
     var WA_BASE = 'https://wa.me/201144302173?text=';
 
@@ -105,7 +122,7 @@
             b.className = 'sc-d';
             b.setAttribute('aria-pressed', 'false');
             b.setAttribute('aria-label', d.n);
-            b.innerHTML = '<img src="' + IMG_BASE + d.img + '" alt="' + d.n + '" width="46" height="58"' +
+            b.innerHTML = '<img src="' + (d.abs ? d.img : IMG_BASE + d.img) + '" alt="' + d.n + '" width="46" height="58"' +
                 (i < 8 ? '' : ' loading="lazy"') + ' decoding="async">';
             b.addEventListener('click', function () { choose(i); });
             stripEl.appendChild(b);
@@ -125,7 +142,7 @@
 
     function updateWa() {
         if (!current) { return; }
-        var txt = 'السلام عليكم، عايز أطلب حافظة سجادة مقاس ' + current.label;
+        var txt = 'السلام عليكم، عايز أطلب ' + ITEM + ' مقاس ' + current.label;
         if (chosen >= 0) { txt += '، ' + DESIGNS[chosen].n; }
         waEl.setAttribute('href', WA_BASE + encodeURIComponent(txt + '.'));
     }
@@ -170,14 +187,14 @@
         current = pick;
 
         resEl.innerHTML =
-            '<span class="sc-res-l">المقاس المناسب لأوضتك</span>' +
+            '<span class="sc-res-l">المقاس المناسب ل' + PLACE + '</span>' +
             '<b class="sc-size">' + pick.label + '</b>' +
-            '<span class="sc-tag">حافظة سجادة</span>';
+            '<span class="sc-tag">' + ITEM + '</span>';
 
         if (small) {
-            noteEl.textContent = 'أوضتك صغيرة على المقاسات الأكبر، وده أصغر مقاس عندنا.';
+            noteEl.textContent = PLACE + ' ' + PLACE_ADJ + ' على المقاسات الأكبر، وده أصغر مقاس عندنا.';
         } else {
-            noteEl.textContent = 'بنسيب من 60 لـ75 سم من كل ناحية، والمقاس ده أكبر مقاس بيسيب المسافة دي في أوضتك.';
+            noteEl.textContent = 'بنسيب من 60 لـ75 سم من كل ناحية، والمقاس ده أكبر مقاس بيسيب المسافة دي في ' + PLACE + '.';
         }
 
         priceEl.textContent = pick.price + ' جنيه';
